@@ -24,8 +24,8 @@
 <meta property="og:locale" content="zh_CN">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LocalBusiness", "@id": "https://www.sycamoreagritech.com/#business", "name": "Sycamore Agritech Limited", "alternateName": "盛楷农业科技有限公司", "legalName": "Sycamore Agritech Limited", "url": "https://www.sycamoreagritech.com/", "logo": "https://www.sycamoreagritech.com/assets/apple-touch-icon.png", "image": ["https://www.sycamoreagritech.com/assets/img/hero-pivot-wheat-lg.jpg", "https://www.sycamoreagritech.com/assets/og-image.jpg"], "description": "盛楷农业科技有限公司（Sycamore Agritech Limited）位于马拉维利隆圭：种植灌溉小麦以及高粱和制种玉米，向海内外客户供应马拉维本地农产品，并提供农机租赁服务。", "telephone": "+265 999 947 228", "email": "reception@sycamoreagritech.com", "address": {"@type": "PostalAddress", "streetAddress": "Chitipi", "addressLocality": "Lilongwe", "addressCountry": "MW"}, "areaServed": {"@type": "Country", "name": "Malawi"}, "knowsLanguage": ["en", "zh", "fr", "pt"], "contactPoint": [{"@type": "ContactPoint", "contactType": "customer service", "telephone": "+265 999 947 228", "email": "reception@sycamoreagritech.com", "areaServed": "MW", "availableLanguage": ["English", "Chinese", "French", "Portuguese"]}, {"@type": "ContactPoint", "contactType": "sales", "telephone": "+265 884 821 385", "email": "reception@sycamoreagritech.com", "areaServed": "MW"}]}, {"@type": "WebPage", "@id": "https://www.sycamoreagritech.com/zh/#webpage", "url": "https://www.sycamoreagritech.com/zh/", "name": "盛楷农业科技有限公司｜马拉维利隆圭小麦、高粱种植供应与农机租赁", "description": "盛楷农业科技有限公司（Sycamore Agritech Limited）位于马拉维利隆圭：种植灌溉小麦以及高粱和制种玉米，向海内外客户供应马拉维本地农产品，并提供农机租赁服务。", "inLanguage": "zh-Hans", "isPartOf": {"@id": "https://www.sycamoreagritech.com/#website"}, "about": {"@id": "https://www.sycamoreagritech.com/#business"}}, {"@type": "WebSite", "@id": "https://www.sycamoreagritech.com/#website", "url": "https://www.sycamoreagritech.com/", "name": "Sycamore Agritech Limited", "inLanguage": ["en", "zh-Hans", "fr", "pt"], "publisher": {"@id": "https://www.sycamoreagritech.com/#business"}}]}</script>
-<script>window.I18N = {"lang":"zh","mail":{"subject":"业务咨询","name":"姓名","company":"公司","email":"邮箱","phone":"电话","interest":"咨询类型","qty":"数量或面积","msg":"需求说明"},"suggest":{"en":{"text":"This page is also available in English","go":"View in English","url":"/"},"fr":{"text":"Cette page existe aussi en français","go":"Voir en français","url":"/fr/"},"pt":{"text":"Esta página também está disponível em português","go":"Ver em português","url":"/pt/"}}};</script>
-<link rel="stylesheet" href="/assets/style.css">
+<script>window.I18N = {"lang":"zh","mail":{"subject":"业务咨询","name":"姓名","company":"公司","email":"邮箱","phone":"电话","interest":"咨询类型","qty":"数量或面积","msg":"需求说明","invalidName":"请填写姓名。","invalidEmail":"请检查邮箱格式。","invalidPhone":"请检查电话号码和国家区号。","copied":"已复制，请粘贴到邮件中并发送至","manual":"请复制下方内容并发邮件至","opened":"请在邮件应用中确认发送。若未打开，请复制下方内容并发送至"},"suggest":{"en":{"text":"English available","go":"View in English","url":"/"},"fr":{"text":"Version française","go":"Voir en français","url":"/fr/"},"pt":{"text":"Versão portuguesa","go":"Ver em português","url":"/pt/"}}};</script>
+<link rel="stylesheet" href="/assets/style.css?v=cca82ad9b2">
 </head>
 <body>
 
@@ -48,7 +48,7 @@
     </nav>
 
     <div class="lang" id="lang">
-      <button class="lang-btn" id="langBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="langMenu" aria-label="Language · 语言 · Langue · Idioma">
+      <button class="lang-btn" id="langBtn" type="button" aria-expanded="false" aria-controls="langMenu" aria-label="Language · 语言 · Langue · Idioma">
         <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>
         <span>中文</span>
         <svg class="icon chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
@@ -66,22 +66,28 @@
     </button>
   </div>
 </header>
+<div class="lang-suggest" id="langSuggest" hidden>
+  <p id="langSuggestText"></p>
+  <a id="langSuggestLink" href="#"></a>
+  <button type="button" id="langSuggestClose" aria-label="关闭"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</div>
 
 <main id="main">
   <!-- Hero -->
   <section class="hero">
     <picture class="hero-media">
-      <source type="image/webp" media="(max-width: 700px)" srcset="/assets/img/hero-pivot-wheat-sm.webp">
+      <source type="image/webp" media="(max-width: 700px)" srcset="/assets/img/hero-pivot-wheat-mobile.webp">
       <source type="image/webp" srcset="/assets/img/hero-pivot-wheat-lg.webp">
       <img src="/assets/img/hero-pivot-wheat-lg.jpg" alt="中心支轴式喷灌机下的成熟小麦" width="1600" height="1200" fetchpriority="high">
     </picture>
     <div class="wrap hero-inner">
       <p class="eyebrow eyebrow-light">马拉维 · 规模化种植 · 农机租赁</p>
       <h1>在马拉维，<br>种好粮食，制好种子</h1>
-      <p class="lead">盛楷农业科技有限公司（Sycamore Agritech Limited）在马拉维经营规模化农场，采用中心支轴式喷灌种植小麦，同时种植高粱，并按种子生产标准开展玉米制种。我们拥有成套现代农业机械，既用于自有农场作业，也对外提供租赁服务。</p>
+      <p class="lead">我们在马拉维种植灌溉小麦、高粱和制种玉米，提供粮食直供、带机手的农机租赁及农产品出口服务。</p>
       <div class="hero-actions">
-        <a class="btn btn-gold" href="#farming">了解种植业务</a>
+        <a class="btn btn-gold" href="#supply">采购粮食</a>
         <a class="btn btn-outline-light" href="/zh/machinery-hire/">租用农机</a>
+        <a class="btn btn-outline-light" href="/zh/agricultural-products/#products">出口产品目录</a>
       </div>
       <ul class="hero-tags">
         <li>小麦</li>
@@ -98,7 +104,7 @@
   <section class="biz" aria-label="我们的业务">
     <div class="wrap biz-grid">
       <a class="biz-card" href="#farming">
-        <picture><source type="image/webp" sizes="(max-width: 1000px) 40vw, 380px" srcset="/assets/img/wheat-growing-sm.webp 800w, /assets/img/wheat-growing-lg.webp 1210w"><img src="/assets/img/wheat-growing-lg.jpg" width="1210" height="1614" alt="" loading="lazy" decoding="async" style="object-position: 50% 45%"></picture>
+        <picture><source type="image/webp" srcset="/assets/img/wheat-growing-card.webp"><img width="480" height="270" alt="" src="/assets/img/wheat-growing-lg.jpg" loading="lazy" fetchpriority="low" decoding="async" style="object-position: 50% 45%"></picture>
         <div class="biz-body">
           <h2 class="h3">种植业务</h2>
           <p>灌溉小麦以及高粱和制种玉米，从整地到收储全程自主管理。</p>
@@ -106,7 +112,7 @@
         </div>
       </a>
       <a class="biz-card" href="/zh/machinery-hire/">
-        <picture><source type="image/webp" sizes="(max-width: 1000px) 40vw, 380px" srcset="/assets/img/disc-plough-field-sm.webp 800w, /assets/img/disc-plough-field-lg.webp 1600w"><img src="/assets/img/disc-plough-field-lg.jpg" width="1600" height="1066" alt="" loading="lazy" decoding="async" style="object-position: 55% 70%"></picture>
+        <picture><source type="image/webp" srcset="/assets/img/disc-plough-field-card.webp"><img width="480" height="270" alt="" src="/assets/img/disc-plough-field-lg.jpg" loading="lazy" fetchpriority="low" decoding="async" style="object-position: 55% 70%"></picture>
         <div class="biz-body">
           <h2 class="h3">农机租赁</h2>
           <p>拖拉机及整地、播种、植保、收获、灌溉机械，由我方机手操作，可到马拉维各地作业。</p>
@@ -114,7 +120,7 @@
         </div>
       </a>
       <a class="biz-card" href="#supply">
-        <picture><source type="image/webp" sizes="(max-width: 1000px) 40vw, 380px" srcset="/assets/img/sorghum-field-sm.webp 800w, /assets/img/sorghum-field-lg.webp 1448w"><img src="/assets/img/sorghum-field-lg.jpg" width="1448" height="1086" alt="" loading="lazy" decoding="async" style="object-position: 50% 70%"></picture>
+        <picture><source type="image/webp" srcset="/assets/img/sorghum-field-card.webp"><img width="480" height="270" alt="" src="/assets/img/sorghum-field-lg.jpg" loading="lazy" fetchpriority="low" decoding="async" style="object-position: 50% 70%"></picture>
         <div class="biz-body">
           <h2 class="h3">小麦与高粱供应</h2>
           <p>为面粉厂、酿造企业等客户稳定供应自产小麦和高粱。</p>
@@ -122,7 +128,7 @@
         </div>
       </a>
       <a class="biz-card" href="/zh/agricultural-products/">
-        <picture><source type="image/webp" sizes="(max-width: 1000px) 40vw, 380px" srcset="/assets/img/planter-muken-sm.webp 800w, /assets/img/planter-muken-lg.webp 1600w"><img src="/assets/img/planter-muken-lg.jpg" width="1600" height="1200" alt="" loading="lazy" decoding="async" style="object-position: 58% 58%"></picture>
+        <picture><source type="image/webp" srcset="/assets/img/warehouse-inspection-card.webp"><img width="480" height="270" alt="" src="/assets/img/warehouse-inspection-lg.jpg" loading="lazy" fetchpriority="low" decoding="async" style="object-position: 58% 58%"></picture>
         <div class="biz-body">
           <h2 class="h3">农产品贸易</h2>
           <p>为海内外买家采购并供应马拉维出产的豆类、油料、坚果、谷物和特色产品。</p>
@@ -241,7 +247,7 @@
             <h3>小麦</h3>
             <p>在灌溉条件下种植，用于制粉和食品加工。马拉维所需小麦几乎全部依靠进口，发展本地种植有助于减少进口依赖。</p>
             <ul class="tags"><li>灌溉种植</li><li>面粉厂</li><li>食品加工</li></ul>
-            <a class="crop-link" href="#contact" data-product="wheat">小麦询价 →</a>
+            <a class="crop-link" href="#inquiry" data-product="wheat">小麦询价 →</a>
           </div>
         </article>
         <article class="crop">
@@ -250,7 +256,7 @@
             <h3>高粱</h3>
             <p>耐旱、适应性强的谷物，可用于酿造、食品加工和饲料生产，按客户要求的规格供货。</p>
             <ul class="tags"><li>耐旱作物</li><li>酿造</li><li>饲料</li></ul>
-            <a class="crop-link" href="#contact" data-product="sorghum">高粱询价 →</a>
+            <a class="crop-link" href="#inquiry" data-product="sorghum">高粱询价 →</a>
           </div>
         </article>
         <article class="crop">
@@ -259,7 +265,7 @@
             <h3>制种玉米</h3>
             <p>按制种要求种植和管理：隔离种植、及时去雄、田间去杂、单收单储，确保种子纯度和质量。</p>
             <ul class="tags"><li>杂交玉米制种</li><li>种子企业</li><li>纯度管理</li></ul>
-            <a class="crop-link" href="#contact" data-product="seed">制种合作咨询 →</a>
+            <a class="crop-link" href="#inquiry" data-product="seed">制种合作咨询 →</a>
           </div>
         </article>
       </div>
@@ -276,7 +282,7 @@
           <p class="lead-dark">盛楷农业科技有限公司自有的成套农业机械覆盖整地、播种、植保、收获和灌溉等环节，同时对外出租。设备保养良好，每台都由我方有经验的机手操作，可派往马拉维任何地区，帮助农场、庄园和合作社不误农时。</p>
           <div class="hire-actions">
             <a class="btn btn-primary" href="/zh/machinery-hire/">查看全部机型与租用详情</a>
-            <a class="btn btn-ghost" href="#contact" data-product="hire">预约农机</a>
+            <a class="btn btn-ghost" href="#inquiry" data-product="hire">预约农机</a>
           </div>
         </div>
         <figure class="hire-photo">
@@ -312,10 +318,10 @@
         </li>
       </ul>
       <div class="fleet-strip">
-        <a class="fleet-thumb" href="/zh/machinery-hire/#fleet"><picture><source type="image/webp" sizes="240px" srcset="/assets/img/tractor-lovol-2204-sm.webp 800w, /assets/img/tractor-lovol-2204-lg.webp 1448w"><img src="/assets/img/tractor-lovol-2204-lg.jpg" width="1448" height="1086" alt="" loading="lazy" decoding="async"></picture><span><small>雷沃 LOVOL 2204</small>大马力拖拉机</span></a>
-        <a class="fleet-thumb" href="/zh/machinery-hire/#fleet"><picture><source type="image/webp" sizes="240px" srcset="/assets/img/planter-muken-sm.webp 800w, /assets/img/planter-muken-lg.webp 1600w"><img src="/assets/img/planter-muken-lg.jpg" width="1600" height="1200" alt="" loading="lazy" decoding="async"></picture><span><small>MUKEN</small>精量播种机</span></a>
-        <a class="fleet-thumb" href="/zh/machinery-hire/#fleet"><picture><source type="image/webp" sizes="240px" srcset="/assets/img/boom-sprayers-sm.webp 800w, /assets/img/boom-sprayers-lg.webp 1600w"><img src="/assets/img/boom-sprayers-lg.jpg" width="1600" height="1200" alt="" loading="lazy" decoding="async"></picture><span><small>3 台</small>悬挂式喷杆喷雾机</span></a>
-        <a class="fleet-thumb" href="/zh/machinery-hire/#fleet"><picture><source type="image/webp" sizes="240px" srcset="/assets/img/excavator-maxpower-sm.webp 800w, /assets/img/excavator-maxpower-lg.webp 1080w"><img src="/assets/img/excavator-maxpower-lg.jpg" width="1080" height="810" alt="" loading="lazy" decoding="async"></picture><span><small>MAXPOWER ME80-9</small>履带式挖掘机</span></a>
+        <a class="fleet-thumb" href="/zh/machinery-hire/#machine-lovol"><picture><source type="image/webp" sizes="240px" srcset="/assets/img/tractor-lovol-2204-sm.webp 800w, /assets/img/tractor-lovol-2204-lg.webp 1448w"><img src="/assets/img/tractor-lovol-2204-lg.jpg" width="1448" height="1086" alt="" loading="lazy" decoding="async"></picture><span><small>雷沃 LOVOL 2204</small>大马力拖拉机</span></a>
+        <a class="fleet-thumb" href="/zh/machinery-hire/#machine-planter"><picture><source type="image/webp" sizes="240px" srcset="/assets/img/planter-muken-sm.webp 800w, /assets/img/planter-muken-lg.webp 1600w"><img src="/assets/img/planter-muken-lg.jpg" width="1600" height="1200" alt="" loading="lazy" decoding="async"></picture><span><small>MUKEN</small>精量播种机</span></a>
+        <a class="fleet-thumb" href="/zh/machinery-hire/#machine-sprayer"><picture><source type="image/webp" sizes="240px" srcset="/assets/img/boom-sprayers-sm.webp 800w, /assets/img/boom-sprayers-lg.webp 1600w"><img src="/assets/img/boom-sprayers-lg.jpg" width="1600" height="1200" alt="" loading="lazy" decoding="async"></picture><span><small>3 台</small>悬挂式喷杆喷雾机</span></a>
+        <a class="fleet-thumb" href="/zh/machinery-hire/#machine-exc"><picture><source type="image/webp" sizes="240px" srcset="/assets/img/excavator-maxpower-sm.webp 800w, /assets/img/excavator-maxpower-lg.webp 1080w"><img src="/assets/img/excavator-maxpower-lg.jpg" width="1080" height="810" alt="" loading="lazy" decoding="async"></picture><span><small>MAXPOWER ME80-9</small>履带式挖掘机</span></a>
         <a class="fleet-more" href="/zh/machinery-hire/#fleet"><strong>查看全部 9 类可租机械</strong><span>→</span></a>
       </div>
       <div class="hire-cta">
@@ -324,7 +330,7 @@
           <p>整地和播种时节农机最紧张。告诉我们您的作业需求，我们会尽快确认排期。</p>
         </div>
         <div class="hire-cta-actions">
-          <a class="btn btn-gold" href="#contact" data-product="hire">预约农机</a>
+          <a class="btn btn-gold" href="#inquiry" data-product="hire">预约农机</a>
           <a class="btn btn-outline-light" href="tel:+265999947228">致电 +265 999 947 228</a>
         </div>
       </div>
@@ -365,7 +371,11 @@
           <li>批发商与贸易商</li>
           <li>农场、庄园与合作社（农机租赁）</li>
         </ul>
-        <a class="crop-link" href="/zh/agricultural-products/">查看产品目录 →</a>
+        <div class="supply-links">
+          <a class="btn btn-primary" href="#inquiry" data-product="wheat">小麦询价</a>
+          <a class="btn btn-ghost" href="#inquiry" data-product="sorghum">高粱询价</a>
+        </div>
+        <a class="crop-link" href="/zh/agricultural-products/#products">查看产品目录 →</a>
       </div>
       <figure class="supply-photo">
         <picture><source type="image/webp" sizes="(max-width: 1000px) 100vw, 560px" srcset="/assets/img/warehouse-inspection-sm.webp 800w, /assets/img/warehouse-inspection-lg.webp 1080w"><img src="/assets/img/warehouse-inspection-lg.jpg" width="1080" height="720" alt="仓储与验货" loading="lazy" decoding="async" style="object-position: 55% 60%"></picture>
@@ -384,7 +394,7 @@
       <div class="pillar-grid flat">
         <div class="pillar">
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-9"/><path d="M12 12c0-4 3-7 7-7 0 4-3 7-7 7zM12 14.5c0-3-2.5-5.5-6-5.5 0 3 2.5 5.5 6 5.5z"/><path d="M5 21h14"/></svg>
-          <h3>自有农场</h3><p>我们供应的小麦、高粱和制种玉米出自自己经营的农场，来源清楚。</p>
+          <h3>自有农场</h3><p>我们自营农场种植小麦、高粱和制种玉米。贸易订单也可从当地种植者采购，欢迎查询具体批次来源。</p>
         </div>
         <div class="pillar">
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c3 4 6 7.5 6 11a6 6 0 0 1-12 0c0-3.5 3-7 6-11z"/><path d="M9.5 14.5a2.5 2.5 0 0 0 2.5 2.5"/></svg>
@@ -480,23 +490,8 @@
         </a>
       </div>
 
-      <form class="inquiry" id="inquiry" novalidate>
-        <div class="field">
-          <label for="f-name">姓名 <b>*</b></label>
-          <input id="f-name" name="fullname" type="text" autocomplete="name" required>
-        </div>
-        <div class="field">
-          <label for="f-company">公司</label>
-          <input id="f-company" name="company" type="text" autocomplete="organization">
-        </div>
-        <div class="field">
-          <label for="f-email">邮箱 <b>*</b></label>
-          <input id="f-email" name="email" type="email" autocomplete="email" required>
-        </div>
-        <div class="field">
-          <label for="f-phone">电话（选填）</label>
-          <input id="f-phone" name="phone" type="tel" autocomplete="tel">
-        </div>
+      <div id="inquiry">
+      <form class="inquiry" id="quoteForm" tabindex="-1" method="post" hidden>
         <div class="field field-wide">
           <label for="f-product">咨询类型</label>
           <select id="f-product" name="product">
@@ -504,23 +499,84 @@
             <option value="sorghum">高粱</option>
             <option value="seed">制种玉米</option>
             <option value="hire">农机租赁</option>
-            <option value="trade">农产品采购（出口）</option>
+            <option value="trade">农产品采购与出口</option>
             <option value="other">其他</option>
           </select>
         </div>
-        <div class="field field-wide">
-          <label for="f-qty">数量或面积</label>
-          <input id="f-qty" name="quantity" type="text" placeholder="例如：50 吨或 20 公顷">
+        <div class="field field-wide" data-for="hire">
+          <label for="f-machine">机型或农具</label>
+          <select id="f-machine" name="machine" aria-describedby="machineName"><option value="">请选择或在下方说明</option><option value="lovol" data-description="雷沃 LOVOL 2204 · 大马力拖拉机">雷沃 LOVOL 2204</option><option value="tk" data-description="TK854 · 多用途拖拉机">TK854</option><option value="plough" data-description="7 片圆盘 · 重型圆盘犁">翻耕</option><option value="sub" data-description="多铲式 · 深松机">深松</option><option value="planter" data-description="MUKEN · 精量播种机">MUKEN</option><option value="sprayer" data-description="3 台 · 悬挂式喷杆喷雾机">植保</option><option value="combine" data-description="丰神 4LZ-13 · 联合收割机">丰神 4LZ-13</option><option value="reel" data-description="VODAR · 卷盘式喷灌机">VODAR</option><option value="exc" data-description="MAXPOWER ME80-9 · 履带式挖掘机">MAXPOWER ME80-9</option></select>
+          <small id="machineName" class="muted"></small>
+        </div>
+        <div class="field field-wide" data-for="trade">
+          <label for="f-crop">产品名称</label>
+          <select id="f-crop" name="crop"><option value="">请选择或在下方说明</option><option value="pigeonpea">木豆</option><option value="groundnut">花生</option><option value="soybean">大豆</option><option value="beans">芸豆</option><option value="cowpea">豇豆</option><option value="sesame">芝麻</option><option value="sunflower">葵花籽</option><option value="macadamia">澳洲坚果</option><option value="cotton">棉花</option><option value="rice">大米</option><option value="sorghum">高粱</option><option value="maize">玉米</option><option value="chilli">鸟眼辣椒</option><option value="paprika">甜椒（paprika）</option><option value="coffee">咖啡</option><option value="tea">茶叶</option><option value="sugar">食糖</option><option value="honey">蜂蜜</option><option value="cassava">木薯</option><option value="mango">芒果</option><option value="vegetables">蔬菜</option></select>
+        </div>
+        <div class="field" data-for="hire">
+          <label for="f-job">作业类型</label>
+          <input id="f-job" name="job" maxlength="100">
+        </div>
+        <div class="field" data-for="hire">
+          <label for="f-date">期望开工日期</label>
+          <input id="f-date" name="date" type="date">
+        </div>
+        <div class="field" data-for="hire">
+          <label for="f-place">地块位置或地区</label>
+          <input id="f-place" name="place" maxlength="140">
+        </div>
+        <div class="field" data-for="wheat sorghum seed trade">
+          <label for="f-port">交货地点或目的港</label>
+          <input id="f-port" name="port" maxlength="140">
+        </div>
+        <div class="field">
+          <label for="f-qty" data-area="面积（公顷或英亩）" data-other="数量或面积" data-tonnes="数量及单位">数量或面积</label>
+          <input id="f-qty" name="quantity" maxlength="80">
+        </div>
+        <div class="field" data-for="wheat sorghum seed trade">
+          <label for="f-month">交货月份</label>
+          <input id="f-month" name="month" type="month">
+        </div>
+        <div class="field" data-for="wheat sorghum seed trade">
+          <label for="f-spec">等级、包装或贸易术语</label>
+          <input id="f-spec" name="spec" maxlength="200">
         </div>
         <div class="field field-wide">
           <label for="f-msg">需求说明</label>
-          <textarea id="f-msg" name="message" rows="4" placeholder="品种/规格、作业类型、地点、期望日期等"></textarea>
+          <textarea id="f-msg" name="message" rows="3" maxlength="1500" placeholder="其他要求"></textarea>
+        </div>
+        <div class="field">
+          <label for="f-name">姓名 <b>*</b></label>
+          <input id="f-name" name="fullname" type="text" maxlength="90" autocomplete="name" aria-describedby="err-name" required>
+          <small id="err-name" class="error" hidden></small>
+        </div>
+        <div class="field">
+          <label for="f-company">公司</label>
+          <input id="f-company" name="company" maxlength="120" autocomplete="organization">
+        </div>
+        <p class="field-wide form-note" id="replyHelp">请至少填写邮箱或电话，方便我们回复。</p>
+        <div class="field">
+          <label for="f-email">邮箱</label>
+          <input id="f-email" name="email" type="email" maxlength="200" autocomplete="email" aria-describedby="replyHelp err-email">
+          <small id="err-email" class="error" hidden></small>
+        </div>
+        <div class="field">
+          <label for="f-phone">电话</label>
+          <input id="f-phone" name="phone" type="tel" maxlength="32" autocomplete="tel" aria-describedby="replyHelp err-phone">
+          <small id="err-phone" class="error" hidden></small>
         </div>
         <div class="field-wide form-foot">
-          <button class="btn btn-primary" type="submit">发送</button>
-          <p class="form-note">点击后将打开您的邮件应用，邮件内容和我们的收件地址已自动填好，确认后点击发送即可。</p>
+          <button class="btn btn-primary" type="submit">打开邮件应用</button>
+          <button class="btn btn-ghost" type="button" id="copyEnquiry">复制询盘</button>
+        </div>
+        <p class="field-wide form-note">请在邮件应用中确认发送，或复制询盘后自行发邮件。网页不会自动发送或保存询盘。 <a href="mailto:reception@sycamoreagritech.com">reception@sycamoreagritech.com</a></p>
+        <p class="field-wide" role="status" id="formStatus"></p>
+        <div class="field field-wide" id="draftBox" hidden>
+          <label for="draft">需求说明</label>
+          <textarea rows="6" id="draft" readonly></textarea>
         </div>
       </form>
+      <noscript><a href="mailto:reception@sycamoreagritech.com">reception@sycamoreagritech.com</a></noscript>
+      </div>
     </div>
   </section>
 </main>
@@ -529,9 +585,9 @@
   <div class="wrap footer-inner">
     <div>
       <a class="brand brand-light" href="/zh/" aria-label="盛楷农业科技有限公司（Sycamore Agritech Limited）">
-        <img class="brand-mark" src="/assets/logo-mark-light.png" alt="" width="48" height="48">
+        <img class="brand-mark" loading="lazy" src="/assets/logo-mark-light.png" alt="" width="48" height="48">
         <span class="brand-text">
-          <img class="brand-word" src="/assets/logo-wordmark-light.png" alt="Sycamore" width="198" height="20">
+          <img class="brand-word" loading="lazy" src="/assets/logo-wordmark-light.png" alt="Sycamore" width="198" height="20">
           <span class="brand-sub"><span>Agritech Limited</span></span>
         </span>
       </a>
@@ -541,6 +597,7 @@
       <a href="/zh/#farming">种植业务</a>
       <a href="/zh/machinery-hire/">农机租赁</a>
       <a href="/zh/agricultural-products/">农产品贸易</a>
+      <a href="/assets/Sycamore-Catalogue.pdf" download>公司介绍及产品目录（英文 PDF）</a>
       <a href="/zh/#supply">产品供应</a>
       <a href="/zh/#gallery">农场与农机</a>
       <a href="/zh/#about">关于我们</a>
@@ -560,11 +617,7 @@
   </div>
 </footer>
 
-<div class="lang-suggest" id="langSuggest" hidden>
-  <p id="langSuggestText"></p>
-  <a id="langSuggestLink" href="#"></a>
-  <button type="button" id="langSuggestClose" aria-label="关闭"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-</div>
+
 
 <dialog class="lightbox" id="lightbox" aria-label="农场与农机">
   <button class="lb-btn lb-close" type="button" aria-label="关闭"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
@@ -576,7 +629,7 @@
   </figure>
 </dialog>
 
-<script src="/assets/main.js"></script>
+<script src="/assets/main.js?v=ef1f6ed32a"></script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "26534ffaa7384bb39af62870fae89516"}'></script>
 </body>
 </html>

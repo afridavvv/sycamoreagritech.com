@@ -10,9 +10,9 @@
       </nav>
       <p class="eyebrow eyebrow-light">{{t:hire.eyebrow}}</p>
       <h1>{{t:hp.h1}}</h1>
-      <p class="lead">{{t:hire.lead}}</p>
+      <p class="lead">{{t:hp.short}}</p>
       <div class="hero-actions">
-        <a class="btn btn-gold" href="#contact" data-product="hire">{{t:hire.cta1}}</a>
+        <a class="btn btn-gold" href="#inquiry" data-product="hire">{{t:hire.cta1}}</a>
         <a class="btn btn-outline-light" href="tel:+265999947228">{{t:band.btn2}}</a>
       </div>
     </div>
@@ -41,6 +41,15 @@
     <div class="wrap">
 {{include:services}}
       <h2 class="sub-title">{{t:hire.fleetTitle}}</h2>
+      <div id="fleetFilters" class="filters" hidden>
+        <button type="button" data-work="all" aria-pressed="true">{{t:filter.all}}</button>
+        <button type="button" data-work="prep" aria-pressed="false">{{t:tag.prep}}</button>
+        <button type="button" data-work="plant" aria-pressed="false">{{t:tag.plant}}</button>
+        <button type="button" data-work="spray" aria-pressed="false">{{t:tag.spray}}</button>
+        <button type="button" data-work="harvest" aria-pressed="false">{{t:tag.harvest}}</button>
+        <button type="button" data-work="irri" aria-pressed="false">{{t:tag.irri}}</button>
+        <button type="button" data-work="earth" aria-pressed="false">{{t:tag.earth}}</button>
+      </div>
       <div class="equip-grid">
         {{fleet:tractor-lovol-2204|lovol|55% 55%|power,prep,plant}}
         {{fleet:tractor-tk854|tk|50% 55%|plant,spray,transport}}

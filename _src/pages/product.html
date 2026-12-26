@@ -1,0 +1,40 @@
+  <section class="product-hero">
+    <div class="wrap product-grid">
+      <div>
+        <nav class="crumbs" aria-label="{{attr:hp.crumbLabel}}"><a href="{{home}}">{{t:hp.crumbHome}}</a> / <a href="{{tradepage}}#products">{{t:nav.trade}}</a></nav>
+        <p class="eyebrow eyebrow-light">{{t:guide.origin}} · {{t:cat.detail}}</p>
+        <h1>{{productname}}</h1>
+        <p class="lead">{{productdesc}}</p>
+        <div class="hero-actions">
+          <a class="btn btn-gold" href="#inquiry" data-product="trade" data-item="{{productid}}">{{t:tp.cta1}}</a>
+          <a class="btn btn-outline-light" href="{{tradepage}}#products">{{t:tp.view}}</a>
+        </div>
+      </div>
+      <div class="product-season">
+        <h2>{{t:tp.calEyebrow}}</h2>
+        <dl>
+          <div><dt>{{t:tp.cal.harvest}}</dt><dd>{{harvest}}</dd></div>
+          <div><dt>{{t:tp.cal.supply}}</dt><dd>{{supply}}</dd></div>
+        </dl>
+        <p>{{t:tp.calNote}}</p>
+      </div>
+    </div>
+  </section>
+  <section class="section section-alt">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">{{productname}}</p>
+        <h2>{{t:guide.requirements}}</h2>
+        <p>{{guidetext}}</p>
+      </div>
+      <div class="terms-grid">
+        <div class="term"><h3>{{t:term.packaging.title}}</h3><p>{{t:term.packaging.text}}</p></div>
+        <div class="term"><h3>{{t:term.moq.title}}</h3><p>{{t:term.moq.text}}</p></div>
+        <div class="term"><h3>{{t:term.samples.title}}</h3><p>{{t:term.samples.text}}</p></div>
+        <div class="term"><h3>{{t:term.inspection.title}}</h3><p>{{t:tfaq.a5}}</p></div>
+        <div class="term"><h3>{{t:term.incoterms.title}}</h3><p>{{t:term.incoterms.text}}</p></div>
+        <div class="term"><h3>{{t:tw4.title}}</h3><p>{{t:tw4.text}}</p></div>
+      </div>
+      <a class="download-link" href="/assets/Sycamore-Catalogue.pdf" download>{{t:cat.pdf}} ↓</a>
+    </div>
+  </section>

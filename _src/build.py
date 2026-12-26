@@ -20,6 +20,7 @@ Placeholders:
   plus page variables such as {{home}}, {{hirepage}}, {{canonical}}, {{jsonld}}, {{i18n}}, {{analytics}}.
 """
 import datetime
+import hashlib
 import html
 import json
 import re
@@ -60,6 +61,14 @@ for lang in ("fr", "pt"):
         T[k][lang] = data.get(k) or T[k]["en"]
     warnings += [f"{lang}: unknown key '{k}'" for k in data if k not in T]
 
+
+GUIDES = {"groundnut": "groundnuts", "pigeonpea": "pigeon-peas", "sesame": "sesame-seed"}
+MACHINES = ["lovol", "tk", "plough", "sub", "planter", "sprayer", "combine", "reel", "exc"]
+for pid, slug in GUIDES.items():
+    title_key = f"guide.{pid}.title"
+    T[title_key] = {l: f'{T[f"prod.{pid}.name"][l]} · {T["guide.origin"][l]} | Sycamore Agritech Limited' for l in LANGS}
+    PAGES.append({"id": pid, "slug": f"agricultural-products/{slug}/", "tpl": "pages/product.html",
+                  "title": title_key, "desc": f"prod.{pid}.text", "select": "trade"})
 
 PHONES = ["+265 999 947 228", "+265 884 821 385"]
 
@@ -146,7 +155,7 @@ def jsonld(lang, page):
     }, {"@type": "WebSite", "@id": f"{SITE}/#website", "url": f"{SITE}/", "name": "Sycamore Agritech Limited",
         "inLanguage": [LANG_TAG[l] for l in LANGS], "publisher": {"@id": f"{SITE}/#business"}}]
     if page["id"] == "hire":
-        machines = ["lovol", "tk", "plough", "sub", "planter", "sprayer", "combine", "reel", "exc"]
+        machines = MACHINES
         graph.append({
             "@type": "Service", "@id": url(lang, page) + "#service",
             "name": text("hp.h1", lang), "serviceType": text("nav.hire", lang),
@@ -168,6 +177,11 @@ def jsonld(lang, page):
                                                    "areaServed": "Worldwide"}}
                 for pid in products]},
         })
+    if page["id"] in GUIDES:
+        graph.append({"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": pos, "name": text(k, lang), "item": url(lang, dest)}
+            for pos, (k, dest) in enumerate([("hp.crumbHome", PAGES[0]), ("nav.trade", PAGES[2]),
+                                            (f"prod.{page['id']}.name", page)], 1)]})
     if page.get("faq"):
         graph.append({"@type": "FAQPage", "@id": url(lang, page) + "#faq", "mainEntity": [
             {"@type": "Question", "name": text(f"{page['faq']}.q{i}", lang), "acceptedAnswer": {"@type": "Answer", "text": text(f"{page['faq']}.a{i}", lang)}}
@@ -221,7 +235,13 @@ def catalogue(lang):
             avail = month_range(lang, *prod["supply"]) if prod.get("supply") else esc(text("tp.cal.yearRound", lang))
             pid = prod["id"]
             name, desc = esc(text(f"prod.{pid}.name", lang)), esc(text(f"prod.{pid}.text", lang))
-            items.append(f'<li><strong>{name}</strong><span>{desc}</span><span class="avail">{avail}</span></li>')
+            link = ""
+            if pid in GUIDES:
+                link = (f'<a href="{path(lang, PAGES[2])}{GUIDES[pid]}/">'
+                        f'{esc(text("cat.detail", lang))}<span class="sr-only"> · {name}</span> →</a>')
+            items.append(f'<li id="crop-{pid}"><strong>{name}</strong><span>{desc}</span><span class="avail">{avail}</span>'
+                         f'<div class="cat-actions"><a href="#inquiry" data-product="trade" data-item="{pid}">'
+                         f'{esc(text("cat.quote", lang))}<span class="sr-only"> · {name}</span></a>{link}</div></li>')
         title = esc(text(f"cat.{cat['id']}", lang))
         out.append(f'        <div class="cat"><div class="cat-head">{cat["icon"]}<h3>{title}</h3></div><ul>{"".join(items)}</ul></div>')
     return "\n".join(out)
@@ -240,6 +260,16 @@ def tradecal(lang):
     return "\n".join(rows)
 
 
+def machine_options(lang):
+    options = []
+    for key in MACHINES:
+        model = text(f"fleet.{key}.model", lang)
+        name = text(f"fleet.{key}.name", lang)
+        short = text("tag." + {"sprayer": "spray", "plough": "plough", "sub": "subsoil"}[key], lang) if key in ("sprayer", "plough", "sub") else model
+        options.append(f'<option value="{key}" data-description="{attr(model)} · {attr(name)}">{esc(short)}</option>')
+    return "".join(options)
+
+
 # ---------- rendering ----------
 def render(tpl, lang, page):
     for _ in range(5):  # resolve includes (they may include other partials)
@@ -247,7 +277,17 @@ def render(tpl, lang, page):
 
     hirepage = path(lang, PAGES[1])
     tradepage = path(lang, PAGES[2])
+    def revision(asset):
+        return hashlib.sha256((ROOT / "assets" / asset).read_bytes()).hexdigest()[:10]
+
+    pid = page["id"]
     variables = {
+        "shareimage": ("img/disc-plough-field-lg.jpg" if pid == "hire" else
+                       "img/warehouse-inspection-lg.jpg" if page["select"] == "trade" else "og-image.jpg"),
+        "cssrev": revision("style.css"), "jsrev": revision("main.js"),
+        "machines": machine_options(lang),
+        "commodities": "".join(f'<option value="{key}"{" selected" if key == pid else ""}>{esc(text(f"prod.{key}.name", lang))}</option>'
+                               for cat in TRADE["categories"] for key in (v["id"] for v in cat["products"])),
         "tradepage": tradepage,
         "lang": lang, "lang_tag": LANG_TAG[lang], "og_locale": OG_LOCALE[lang], "lang_short": LANG_SHORT[lang],
         "page_title": esc(text(page["title"], lang)), "page_desc": attr(text(page["desc"], lang)),
@@ -265,6 +305,12 @@ def render(tpl, lang, page):
         "analytics": (f'<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon=\'{{"token": "{CF_ANALYTICS_TOKEN}"}}\'></script>'
                       if CF_ANALYTICS_TOKEN else ""),
     }
+
+    if pid in GUIDES:
+        timing = next(row for row in TRADE["calendar"] if row["id"] == pid)
+        variables.update(productname=esc(text(f"prod.{pid}.name", lang)), productid=pid,
+                         productdesc=esc(text(f"prod.{pid}.text", lang)), guidetext=esc(text(f"guide.{pid}", lang)),
+                         harvest=month_range(lang, *timing["harvest"]), supply=month_range(lang, *timing["supply"]))
 
     def macro(m):
         kind, arg = m.group(1), m.group(2)
@@ -286,7 +332,12 @@ def render(tpl, lang, page):
         if kind == "selected":
             return " selected" if page["select"] == arg else ""
         if kind == "current":
-            return ' aria-current="page"' if page["id"] == arg else ""
+            return ' aria-current="page"' if page["id"] == arg or (arg == "trade" and pid in GUIDES) else ""
+        if kind == "card":
+            name, focal = arg.split("|")
+            return (f'<picture><source type="image/webp" srcset="/assets/img/{name}-card.webp">'
+                    f'<img width="480" height="270" alt="" src="/assets/img/{name}-lg.jpg" loading="lazy" '
+                    f'fetchpriority="low" decoding="async" style="object-position: {focal}"></picture>')
         if kind == "pic":
             p = arg.split("|")
             return picture(p[0], p[1], p[2], lang, decor=len(p) > 3 and p[3] == "decor")
@@ -294,15 +345,15 @@ def render(tpl, lang, page):
             name, key, focal, tags = arg.split("|")
             tag_html = "".join(f"<li>{esc(text('tag.' + t, lang))}</li>" for t in tags.split(",") if t)
             return (
-                f'<article class="equip">{picture(name, "(max-width: 600px) 100vw, (max-width: 760px) 50vw, 370px", focal, lang)}'
+                f'<article id="machine-{key}" data-tags="{tags}" class="equip">{picture(name, "(max-width: 600px) 100vw, (max-width: 760px) 50vw, 370px", focal, lang)}'
                 f'<div class="equip-body"><p class="equip-model">{esc(text(f"fleet.{key}.model", lang))}</p>'
                 f'<h3>{esc(text(f"fleet.{key}.name", lang))}</h3><p>{esc(text(f"fleet.{key}.text", lang))}</p>'
                 f'<ul class="tags">{tag_html}</ul>'
-                f'<a class="crop-link" href="#contact" data-product="hire">{esc(text("hire.cta1", lang))} →</a></div></article>'
+                f'<a class="crop-link" href="#inquiry" data-product="hire" data-item="{key}">{esc(text("hire.cta1", lang))} →</a></div></article>'
             )
         if kind == "thumb":
             name, key = arg.split("|")
-            return (f'<a class="fleet-thumb" href="{hirepage}#fleet">{picture(name, "240px", "", lang, decor=True)}'
+            return (f'<a class="fleet-thumb" href="{hirepage}#machine-{key}">{picture(name, "240px", "", lang, decor=True)}'
                     f'<span><small>{esc(text(f"fleet.{key}.model", lang))}</small>{esc(text(f"fleet.{key}.name", lang))}</span></a>')
         if kind == "catalogue":
             return catalogue(lang)

@@ -1,7 +1,6 @@
 (function () {
   'use strict';
 
-  var root = document.documentElement;
   var header = document.querySelector('.site-header');
   var I18N = window.I18N || {};
   var lang = I18N.lang || 'en';
@@ -14,15 +13,7 @@
     return;
   }
 
-  // All enquiries go to reception; the enquiry type is in the subject line
-  var EMAILS = {
-    wheat: 'reception@sycamoreagritech.com',
-    sorghum: 'reception@sycamoreagritech.com',
-    seed: 'reception@sycamoreagritech.com',
-    hire: 'reception@sycamoreagritech.com',
-    trade: 'reception@sycamoreagritech.com',
-    other: 'reception@sycamoreagritech.com'
-  };
+  var recipient = 'reception@sycamoreagritech.com';
 
   function store(key, value) {
     try { localStorage.setItem(key, value); } catch (e) {}
@@ -41,6 +32,7 @@
   }
   langBtn.addEventListener('click', function (e) {
     e.stopPropagation();
+    setMenu(false);
     setLangMenu(langMenu.hidden);
   });
   document.addEventListener('click', function (e) {
@@ -77,13 +69,23 @@
     menuBtn.setAttribute('aria-expanded', String(open));
   }
   menuBtn.addEventListener('click', function () {
-    setMenu(!header.classList.contains('nav-open'));
+    var opening = !header.classList.contains('nav-open');
+    setMenu(opening);
+    if (opening) document.querySelector('#nav a').focus({preventScroll: true});
+  });
+  document.addEventListener('click', function (e) {
+    if (!header.contains(e.target)) setMenu(false);
+  });
+  document.addEventListener('focusin', function (e) {
+    if (!header.contains(e.target)) setMenu(false);
+    if (!document.getElementById('lang').contains(e.target)) setLangMenu(false);
   });
   document.querySelectorAll('#nav a').forEach(function (a) {
     a.addEventListener('click', function () { setMenu(false); });
   });
   document.addEventListener('keydown', function (e) {
     if (e.key !== 'Escape') return;
+    if (header.classList.contains('nav-open')) menuBtn.focus();
     setMenu(false);
     if (!langMenu.hidden) { setLangMenu(false); langBtn.focus(); }
   });
@@ -149,54 +151,144 @@
     el.textContent = new Date().getFullYear();
   });
 
-  // ---- "Get a quote" / "Book" links preselect the enquiry type ----
-  var form = document.getElementById('inquiry');
+  // Filter the nine machines by their existing work tags.
+  var filters = document.getElementById('fleetFilters');
+  if (filters) {
+    filters.hidden = false;
+    filters.addEventListener('click', function (event) {
+      var button = event.target.closest('button[data-work]');
+      if (!button) return;
+      filters.querySelectorAll('button').forEach(function (item) {
+        item.setAttribute('aria-pressed', String(item === button));
+      });
+      var task = button.dataset.work;
+      document.querySelectorAll('.equip').forEach(function (card) {
+        card.hidden = task !== 'all' && !card.dataset.tags.split(',').includes(task);
+      });
+    });
+  }
+
+  // Keep the draft in this page only. No contact data in links to the site or analytics.
+  var form = document.getElementById('quoteForm');
   if (!form) return;
-  var productSelect = form.elements.namedItem('product');
+  var fields = form.elements;
+  var product = fields.namedItem('product');
+  var status = document.getElementById('formStatus');
+  var draft = document.getElementById('draft');
+  var box = document.getElementById('draftBox');
+  var copy = document.getElementById('copyEnquiry');
+  var L = I18N.mail;
 
-  document.querySelectorAll('[data-product]').forEach(function (a) {
-    a.addEventListener('click', function () {
-      productSelect.value = a.getAttribute('data-product');
+  function resetDraft() {
+    status.textContent = '';
+    box.hidden = true;
+    draft.value = '';
+  }
+  function showMachine() {
+    var selected = fields.namedItem('machine').selectedOptions[0];
+    document.getElementById('machineName').textContent = selected.dataset.description || '';
+  }
+  fields.namedItem('machine').addEventListener('change', showMachine);
+  function updateFields() {
+    showMachine();
+    var type = product.value;
+    form.querySelectorAll('[data-for]').forEach(function (group) {
+      group.hidden = !group.dataset.for.split(' ').includes(type);
+      group.querySelector('input, select').disabled = group.hidden;
+    });
+    var label = form.querySelector('[for="f-qty"]');
+    label.textContent = type === 'hire' ? label.dataset.area :
+      type === 'other' ? label.dataset.other : label.dataset.tonnes;
+    resetDraft();
+  }
+  product.addEventListener('change', updateFields);
+  document.querySelectorAll('a[data-product]').forEach(function (link) {
+    link.addEventListener('click', function () {
+      product.value = link.dataset.product;
+      if (link.dataset.item) {
+        fields.namedItem(product.value === 'hire' ? 'machine' : 'crop').value = link.dataset.item;
+      }
+      updateFields();
+      form.focus({preventScroll: true});
     });
   });
 
-  // ---- Inquiry form → opens the visitor's email app ----
-  form.addEventListener('submit', function (e) {
-    e.preventDefault();
+  function error(input, message) {
+    var hint = document.getElementById(input.id.replace('f-', 'err-'));
+    hint.textContent = message || '';
+    hint.hidden = !message;
+    input.classList.toggle('invalid', !!message);
+    input.setAttribute('aria-invalid', String(!!message));
+  }
+  function validate() {
+    var name = fields.namedItem('fullname');
+    var email = fields.namedItem('email');
+    var phone = fields.namedItem('phone');
+    var noContact = !email.value.trim() && !phone.value.trim();
+    error(name, name.value.trim() ? '' : L.invalidName);
+    error(email, noContact ? document.getElementById('replyHelp').textContent :
+      email.checkValidity() ? '' : L.invalidEmail);
+    error(phone, phone.value.trim() && (!/^[+0-9() .-]+$/.test(phone.value.trim()) ||
+      phone.value.replace(/\D/g, '').length < 6) ? L.invalidPhone : '');
+    var invalid = form.querySelector('.invalid');
+    if (invalid) invalid.focus();
+    return !invalid;
+  }
+  form.addEventListener('input', function (event) {
+    resetDraft();
+    var target = event.target;
+    if (target.classList.contains('invalid')) error(target, '');
+    if (target.name === 'phone' && !fields.namedItem('email').value) error(fields.namedItem('email'), '');
+  });
 
-    var firstInvalid = null;
-    form.querySelectorAll('[required]').forEach(function (el) {
-      var ok = el.checkValidity() && el.value.trim() !== '';
-      el.classList.toggle('invalid', !ok);
-      if (!ok && !firstInvalid) firstInvalid = el;
+  function value(input) {
+    return input.tagName === 'SELECT' ? (input.selectedOptions[0].dataset.description || input.selectedOptions[0].textContent) : input.value.trim();
+  }
+  function prepare() {
+    var item = product.value === 'hire' ? fields.namedItem('machine') :
+      product.value === 'trade' ? fields.namedItem('crop') : null;
+    var subject = [L.subject, value(product), item && item.value && value(item), value(fields.namedItem('fullname'))]
+      .filter(Boolean).join(' - ');
+    var lines = [];
+    form.querySelectorAll('input, select, textarea[name]').forEach(function (input) {
+      if (input.disabled || !input.value.trim()) return;
+      var label = input.labels[0].textContent.replace(/\s*\*$/, '');
+      lines.push(label + (lang === 'zh' ? '：' : lang === 'fr' ? ' : ' : ': ') + value(input));
     });
-    if (firstInvalid) { firstInvalid.focus(); return; }
-
-    var L = I18N.mail || {};
-    var sep = lang === 'fr' ? '\u00a0: ' : (lang === 'zh' ? '：' : ': ');
-    var v = function (name) { return form.elements.namedItem(name).value.trim(); };
-    var product = productSelect.options[productSelect.selectedIndex].text;
-    var to = EMAILS[productSelect.value] || EMAILS.other;
-
-    var lines = [
-      L.name + sep + v('fullname'),
-      L.company + sep + v('company'),
-      L.email + sep + v('email'),
-      L.phone + sep + v('phone'),
-      L.interest + sep + product,
-      L.qty + sep + v('quantity'),
-      '',
-      L.msg + sep.trim(),
-      v('message')
-    ];
-    var subject = L.subject + ' - ' + product + ' - ' + v('fullname');
-
-    window.location.href = 'mailto:' + to +
-      '?subject=' + encodeURIComponent(subject) +
-      '&body=' + encodeURIComponent(lines.join('\n'));
+    var body = lines.join('\r\n');
+    draft.value = subject + '\n\n' + body;
+    box.hidden = false;
+    return 'mailto:' + recipient + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+  }
+  function showMessage(message) {
+    status.textContent = message + ' ' + recipient;
+    status.scrollIntoView({block: 'nearest'});
+  }
+  form.addEventListener('submit', function (event) {
+    event.preventDefault();
+    if (!validate()) return;
+    var url = prepare();
+    if (url.length > 1900) {
+      showMessage(L.manual);
+      draft.select();
+      return;
+    }
+    showMessage(L.opened);
+    window.location.href = url;
   });
-
-  form.querySelectorAll('[required]').forEach(function (el) {
-    el.addEventListener('input', function () { el.classList.remove('invalid'); });
+  copy.addEventListener('click', async function () {
+    if (!validate()) return;
+    prepare();
+    try {
+      await navigator.clipboard.writeText(draft.value);
+      showMessage(L.copied);
+    } catch (e) {
+      showMessage(L.manual);
+      draft.focus();
+      draft.select();
+    }
   });
+  form.noValidate = true;
+  updateFields();
+  form.hidden = false;
 })();
