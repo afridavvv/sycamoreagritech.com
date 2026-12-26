@@ -16,12 +16,12 @@
 <meta property="og:url" content="{{canonical}}">
 <meta property="og:title" content="{{page_title}}">
 <meta property="og:description" content="{{page_desc}}">
-<meta property="og:image" content="https://www.sycamoreagritech.com/assets/og-image.jpg">
+<meta property="og:image" content="https://www.sycamoreagritech.com/assets/{{shareimage}}">
 <meta property="og:locale" content="{{og_locale}}">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{{jsonld}}</script>
 <script>window.I18N = {{i18n}};</script>
-<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/assets/style.css?v={{cssrev}}">
 </head>
 <body>
 
@@ -44,7 +44,7 @@
     </nav>
 
     <div class="lang" id="lang">
-      <button class="lang-btn" id="langBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="langMenu" aria-label="Language · 语言 · Langue · Idioma">
+      <button class="lang-btn" id="langBtn" type="button" aria-expanded="false" aria-controls="langMenu" aria-label="Language · 语言 · Langue · Idioma">
         <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>
         <span>{{lang_short}}</span>
         <svg class="icon chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
@@ -59,6 +59,11 @@
     </button>
   </div>
 </header>
+<div class="lang-suggest" id="langSuggest" hidden>
+  <p id="langSuggestText"></p>
+  <a id="langSuggestLink" href="#"></a>
+  <button type="button" id="langSuggestClose" aria-label="{{t:ui.close}}"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</div>
 
 <main id="main">
 {{body}}
@@ -69,9 +74,9 @@
   <div class="wrap footer-inner">
     <div>
       <a class="brand brand-light" href="{{home}}" aria-label="{{attr:brand.name}}">
-        <img class="brand-mark" src="/assets/logo-mark-light.png" alt="" width="48" height="48">
+        <img class="brand-mark" loading="lazy" src="/assets/logo-mark-light.png" alt="" width="48" height="48">
         <span class="brand-text">
-          <img class="brand-word" src="/assets/logo-wordmark-light.png" alt="Sycamore" width="198" height="20">
+          <img class="brand-word" loading="lazy" src="/assets/logo-wordmark-light.png" alt="Sycamore" width="198" height="20">
           <span class="brand-sub"><span>Agritech Limited</span></span>
         </span>
       </a>
@@ -81,6 +86,7 @@
       <a href="{{home}}#farming">{{t:nav.farming}}</a>
       <a href="{{hirepage}}">{{t:nav.hire}}</a>
       <a href="{{tradepage}}">{{t:nav.trade}}</a>
+      <a href="/assets/Sycamore-Catalogue.pdf" download>{{t:cat.pdf}}</a>
       <a href="{{home}}#supply">{{t:nav.supply}}</a>
       <a href="{{home}}#gallery">{{t:gallery.h2}}</a>
       <a href="{{home}}#about">{{t:nav.about}}</a>
@@ -100,11 +106,7 @@
   </div>
 </footer>
 
-<div class="lang-suggest" id="langSuggest" hidden>
-  <p id="langSuggestText"></p>
-  <a id="langSuggestLink" href="#"></a>
-  <button type="button" id="langSuggestClose" aria-label="{{t:ui.close}}"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-</div>
+
 
 <dialog class="lightbox" id="lightbox" aria-label="{{t:gallery.h2}}">
   <button class="lb-btn lb-close" type="button" aria-label="{{t:ui.close}}"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
@@ -116,7 +118,7 @@
   </figure>
 </dialog>
 
-<script src="/assets/main.js"></script>
+<script src="/assets/main.js?v={{jsrev}}"></script>
 {{analytics}}
 </body>
 </html>

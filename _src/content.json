@@ -45,8 +45,8 @@
   "note": "main headline; zh contains a <br> line break — other languages: no <br>"
  },
  "hero.lead": {
-  "zh": "盛楷农业科技有限公司（Sycamore Agritech Limited）在马拉维经营规模化农场，采用中心支轴式喷灌种植小麦，同时种植高粱，并按种子生产标准开展玉米制种。我们拥有成套现代农业机械，既用于自有农场作业，也对外提供租赁服务。",
-  "en": "Sycamore Agritech Limited runs large-scale farms in Malawi, growing wheat under centre-pivot irrigation, sorghum, and maize for seed production. We own a complete fleet of modern farm machinery, which we use on our own fields and also hire out.",
+  "zh": "我们在马拉维种植灌溉小麦、高粱和制种玉米，提供粮食直供、带机手的农机租赁及农产品出口服务。",
+  "en": "We grow irrigated wheat, sorghum and seed maize in Malawi. Buy grain from our farms, hire a machine with an operator or source produce for export.",
   "note": "Always write the company name in full: \"Sycamore Agritech Limited\" (never drop \"Limited\")."
  },
  "hero.cta1": {
@@ -743,8 +743,8 @@
   "en": "Our own farms"
  },
  "why1.text": {
-  "zh": "我们供应的小麦、高粱和制种玉米出自自己经营的农场，来源清楚。",
-  "en": "The wheat, sorghum and seed maize we supply are grown on farms we run ourselves, so you know where they come from."
+  "zh": "我们自营农场种植小麦、高粱和制种玉米。贸易订单也可从当地种植者采购，欢迎查询具体批次来源。",
+  "en": "We grow wheat, sorghum and seed maize on our own farms. For trade orders we also source from local growers. Ask us about the origin of your lot."
  },
  "why2.title": {
   "zh": "灌溉保障",
@@ -960,8 +960,8 @@
   "en": "Email"
  },
  "form.phone": {
-  "zh": "电话（选填）",
-  "en": "Phone (optional)"
+  "zh": "电话",
+  "en": "Phone"
  },
  "form.interest": {
   "zh": "咨询类型",
@@ -1006,13 +1006,13 @@
   "note": "textarea placeholder"
  },
  "form.submit": {
-  "zh": "发送",
-  "en": "Send enquiry",
+  "zh": "打开邮件应用",
+  "en": "Open email app",
   "note": "button"
  },
  "form.note": {
-  "zh": "点击后将打开您的邮件应用，邮件内容和我们的收件地址已自动填好，确认后点击发送即可。",
-  "en": "This opens your email app with your message and our address filled in; just press Send."
+  "zh": "请在邮件应用中确认发送，或复制询盘后自行发邮件。网页不会自动发送或保存询盘。",
+  "en": "Send the draft in your email app or copy it to your own email. This page does not send or save your enquiry."
  },
  "footer.tag": {
   "zh": "马拉维 · 种植 · 农机租赁 · 农产品贸易",
@@ -1269,12 +1269,12 @@
   "note": "aria-label of the mobile menu button"
  },
  "ui.langSuggest": {
-  "zh": "本页面有中文版",
-  "en": "This page is also available in English",
+  "zh": "本页有中文版",
+  "en": "English available",
   "note": "shown to visitors whose browser uses THIS language while they read another language version; e.g. fr: \"Cette page existe aussi en français\""
  },
  "ui.langGo": {
-  "zh": "查看中文版",
+  "zh": "切换中文",
   "en": "View in English",
   "note": "link in that bar; e.g. fr: \"Voir en français\""
  },
@@ -1321,8 +1321,8 @@
   "en": "See the catalogue"
  },
  "opt.trade": {
-  "zh": "农产品采购（出口）",
-  "en": "Agricultural products (sourcing & export)",
+  "zh": "农产品采购与出口",
+  "en": "Produce & export",
   "note": "<option> text"
  },
  "tp.title": {
@@ -1340,18 +1340,18 @@
   "en": "Agricultural products trade"
  },
  "tp.h1": {
-  "zh": "马拉维本地农产品，面向全球买家",
-  "en": "Malawi-grown agricultural products for buyers worldwide",
+  "zh": "马拉维农产品直供",
+  "en": "Crops from Malawi",
   "note": "H1 of the trade page"
  },
  "tp.lead": {
-  "zh": "盛楷农业科技有限公司立足马拉维利隆圭，依托自有农场和本地种植者网络，为海内外客户采购并供应马拉维出产的各类农产品：豆类、油料、坚果、谷物、香料和特色产品。从寻源、分级、包装到出口单证和运输，马拉维这一端的工作由我们全程负责。",
-  "en": "Sycamore Agritech Limited is based in Lilongwe, Malawi. Drawing on our own farms and a network of local growers, we source and supply Malawi-grown agricultural products to customers at home and abroad: pulses, oilseeds, nuts, grains, spices and specialty products. From sourcing, grading and packing to export documents and transport, we take care of the Malawi end.",
+  "zh": "我们从自有农场和当地种植者采购豆类、油料、坚果及谷物。询价时请注明产品、数量和目的港。",
+  "en": "Buy pulses, oilseeds, nuts and grains from our farms and local growers. Tell us the product, quantity and destination port for a quote.",
   "note": "Company name: zh uses 盛楷农业科技有限公司; fr/pt/en use \"Sycamore Agritech Limited\" in full."
  },
  "tp.cta1": {
   "zh": "索取报价",
-  "en": "Request an offer",
+  "en": "Request a quote",
   "note": "button"
  },
  "tp.cta2": {
@@ -1365,8 +1365,8 @@
   "note": "chip"
  },
  "tp.tag2": {
-  "zh": "SGS 装运前检验",
-  "en": "SGS pre-shipment inspection",
+  "zh": "可按需安排 SGS 商检",
+  "en": "SGS inspection on request",
   "note": "chip. owner-confirmed 2026-10-10: SGS inspection can be arranged; name SGS directly (not 'SGS or similar')"
  },
  "tp.tag3": {
@@ -1421,8 +1421,8 @@
   "en": "Preferential market access"
  },
  "tw4.text": {
-  "zh": "马拉维是最不发达国家，马拉维原产的农产品进入中国享受零关税，进入欧盟和英国享受免关税、免配额待遇；在非洲区域内可享受 SADC、COMESA 和 AfCFTA 优惠。",
-  "en": "As goods of Malawian origin from a least-developed country, our products enter China tariff-free and the European Union and United Kingdom duty-free and quota-free, with SADC, COMESA and AfCFTA preferences within Africa.",
+  "zh": "符合条件的马拉维原产产品可申请关税优惠，具体取决于品类、目的地及原产地证明。进口准入和检验要求需按每批货物另行确认。",
+  "en": "Malawian products may qualify for preferential tariffs. Eligibility depends on the product, destination and proof of origin. Import approvals and inspection requirements are separate and must be checked for each shipment.",
   "note": "keep organisation acronyms (SADC, COMESA, AfCFTA)"
  },
  "tp.catEyebrow": {
@@ -1446,8 +1446,8 @@
   "en": "Pulses"
  },
  "cat.oilseeds": {
-  "zh": "油料与坚果",
-  "en": "Oilseeds & nuts"
+  "zh": "油料、坚果与纤维",
+  "en": "Oilseeds, nuts & fibre"
  },
  "cat.grains": {
   "zh": "谷物",
@@ -2029,5 +2029,137 @@
   "zh": "水稻",
   "en": "Rice",
   "note": "small tag chip, 1–2 words; the crop in the field (paddy), not milled rice"
+ },
+ "hero.buy": {
+  "en": "Buy grain",
+  "zh": "采购粮食"
+ },
+ "hero.export": {
+  "en": "Export catalogue",
+  "zh": "出口产品目录"
+ },
+ "hp.short": {
+  "en": "Our operators work across Malawi. Tell us the job, field location, area and preferred dates to check availability and get a quote.",
+  "zh": "自有农机配备机手，服务覆盖马拉维各地。请提供作业类型、地块位置、面积及期望日期，以便确认档期和报价。"
+ },
+ "tp.view": {
+  "en": "View products",
+  "zh": "查看产品"
+ },
+ "filter.all": {
+  "en": "All",
+  "zh": "全部"
+ },
+ "form.copy": {
+  "en": "Copy enquiry",
+  "zh": "复制询盘"
+ },
+ "form.reply": {
+  "en": "Enter an email or phone number so we can reply.",
+  "zh": "请至少填写邮箱或电话，方便我们回复。"
+ },
+ "form.machine": {
+  "en": "Machine or implement",
+  "zh": "机型或农具"
+ },
+ "form.crop": {
+  "en": "Product",
+  "zh": "产品名称"
+ },
+ "form.job": {
+  "en": "Work needed",
+  "zh": "作业类型"
+ },
+ "form.date": {
+  "en": "Preferred start date",
+  "zh": "期望开工日期"
+ },
+ "form.place": {
+  "en": "Field location / district",
+  "zh": "地块位置或地区"
+ },
+ "form.port": {
+  "en": "Delivery point or port",
+  "zh": "交货地点或目的港"
+ },
+ "form.month": {
+  "en": "Delivery month",
+  "zh": "交货月份"
+ },
+ "form.spec": {
+  "en": "Grade, packing or trade terms",
+  "zh": "等级、包装或贸易术语"
+ },
+ "form.area": {
+  "en": "Area (ha or acres)",
+  "zh": "面积（公顷或英亩）"
+ },
+ "form.tonnes": {
+  "en": "Quantity and unit",
+  "zh": "数量及单位"
+ },
+ "form.pick": {
+  "en": "Choose or describe below",
+  "zh": "请选择或在下方说明"
+ },
+ "form.extra": {
+  "en": "Other requirements",
+  "zh": "其他要求"
+ },
+ "mail.invalidName": {
+  "en": "Please enter your name.",
+  "zh": "请填写姓名。"
+ },
+ "mail.invalidEmail": {
+  "en": "Check the email address.",
+  "zh": "请检查邮箱格式。"
+ },
+ "mail.invalidPhone": {
+  "en": "Check the phone number and country code.",
+  "zh": "请检查电话号码和国家区号。"
+ },
+ "mail.copied": {
+  "en": "Copied. Paste into an email and send to",
+  "zh": "已复制，请粘贴到邮件中并发送至"
+ },
+ "mail.manual": {
+  "en": "Copy the draft below and email it to",
+  "zh": "请复制下方内容并发邮件至"
+ },
+ "mail.opened": {
+  "en": "Finish sending in your email app. If it did not open, copy the draft below and send it to",
+  "zh": "请在邮件应用中确认发送。若未打开，请复制下方内容并发送至"
+ },
+ "cat.quote": {
+  "en": "Enquire",
+  "zh": "询价"
+ },
+ "cat.detail": {
+  "en": "Buying guide",
+  "zh": "采购指南"
+ },
+ "cat.pdf": {
+  "en": "Company & product catalogue (PDF, English)",
+  "zh": "公司介绍及产品目录（英文 PDF）"
+ },
+ "guide.requirements": {
+  "en": "What to specify for a quote",
+  "zh": "报价前请确认"
+ },
+ "guide.origin": {
+  "en": "Malawi",
+  "zh": "马拉维"
+ },
+ "guide.groundnut": {
+  "en": "Specify the variety if required, kernel size or count, and limits for moisture, damaged kernels and aflatoxins. Tell us the destination market and testing method your buyer requires.",
+  "zh": "请说明品种偏好、花生仁粒度或粒数，以及水分、破损粒和黄曲霉毒素限值，并注明目的市场及买方要求的检测方法。"
+ },
+ "guide.pigeonpea": {
+  "en": "Tell us whether you plan to mill the peas or sell them whole. Include the preferred colour, grain size, moisture limit and tolerances for splits and foreign matter.",
+  "zh": "请说明用于脱皮加工还是整粒销售，并注明颜色、粒度、水分上限以及破碎粒和杂质的允许比例。"
+ },
+ "guide.sesame": {
+  "en": "Specify food use or oil extraction, the colour and purity you need, and any limits on moisture or foreign matter. For crushing, include your target oil content and test method.",
+  "zh": "请注明食用或榨油用途、颜色、纯度、水分和杂质上限。用于榨油时，请提供目标含油率与检测方法。"
  }
 }

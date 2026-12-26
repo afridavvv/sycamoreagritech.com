@@ -57,3 +57,10 @@ gh pr create
 - 邮箱：阿里邮箱免费版，MX / SPF / DKIM / DMARC 均已配置并验证通过。管理员账号 `postmaster@sycamoreagritech.com`。
 - 网站对外只公布 `reception@sycamoreagritech.com`：页脚、联系方式、贸易页按钮、询价表单和结构化数据都用这个地址。要改联系邮箱，需同时改 `_src/layout.html`、`_src/partials/contact.html`、`_src/pages/trade.html`、`_src/build.py` 和 `assets/main.js`。
 - Google Search Console 通过解析里的 `google-site-verification` TXT 记录验证网域所有权，**不要删除这条记录**。网站地图已提交。
+
+## 产品采购指南、询盘与目录
+
+- 四语采购指南使用 `_src/pages/product.html`，页面清单由 `_src/build.py` 的 `GUIDES` 提供。产品名称、采购建议、收获期、供应期共用已有的文案和农时数据。
+- `_src/partials/contact.html` 和 `assets/main.js` 在访客浏览器中整理询盘。邮箱和电话至少填写一项。客户自行发送邮件，或复制草稿后发送。网站不存储客户数据，复制或打开邮件应用不能作为成功收件统计。
+- 发布前请同步检查英文目录 `assets/Sycamore-Catalogue.pdf`，目录为静态文件。首页使用 `*-card.webp` 缩略图和 `hero-pivot-wheat-mobile.webp`，图库继续使用原图。
+- 检查四语下的产品、设备预选及切换后草稿内容，核对目录下载、语言提示、导航、移动设备上表单的必填提示。样式与脚本 URL 按内容自动更新版本。

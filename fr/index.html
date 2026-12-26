@@ -24,8 +24,8 @@
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LocalBusiness", "@id": "https://www.sycamoreagritech.com/#business", "name": "Sycamore Agritech Limited", "alternateName": "盛楷农业科技有限公司", "legalName": "Sycamore Agritech Limited", "url": "https://www.sycamoreagritech.com/", "logo": "https://www.sycamoreagritech.com/assets/apple-touch-icon.png", "image": ["https://www.sycamoreagritech.com/assets/img/hero-pivot-wheat-lg.jpg", "https://www.sycamoreagritech.com/assets/og-image.jpg"], "description": "Sycamore Agritech Limited, Lilongwe : blé irrigué, ainsi que sorgho et maïs de semence ; produits agricoles du Malawi pour l'export ; location de matériel agricole.", "telephone": "+265 999 947 228", "email": "reception@sycamoreagritech.com", "address": {"@type": "PostalAddress", "streetAddress": "Chitipi", "addressLocality": "Lilongwe", "addressCountry": "MW"}, "areaServed": {"@type": "Country", "name": "Malawi"}, "knowsLanguage": ["en", "zh", "fr", "pt"], "contactPoint": [{"@type": "ContactPoint", "contactType": "customer service", "telephone": "+265 999 947 228", "email": "reception@sycamoreagritech.com", "areaServed": "MW", "availableLanguage": ["English", "Chinese", "French", "Portuguese"]}, {"@type": "ContactPoint", "contactType": "sales", "telephone": "+265 884 821 385", "email": "reception@sycamoreagritech.com", "areaServed": "MW"}]}, {"@type": "WebPage", "@id": "https://www.sycamoreagritech.com/fr/#webpage", "url": "https://www.sycamoreagritech.com/fr/", "name": "Sycamore Agritech Limited | Blé, sorgho et location de matériel, Malawi", "description": "Sycamore Agritech Limited, Lilongwe : blé irrigué, ainsi que sorgho et maïs de semence ; produits agricoles du Malawi pour l'export ; location de matériel agricole.", "inLanguage": "fr", "isPartOf": {"@id": "https://www.sycamoreagritech.com/#website"}, "about": {"@id": "https://www.sycamoreagritech.com/#business"}}, {"@type": "WebSite", "@id": "https://www.sycamoreagritech.com/#website", "url": "https://www.sycamoreagritech.com/", "name": "Sycamore Agritech Limited", "inLanguage": ["en", "zh-Hans", "fr", "pt"], "publisher": {"@id": "https://www.sycamoreagritech.com/#business"}}]}</script>
-<script>window.I18N = {"lang":"fr","mail":{"subject":"Demande de renseignements","name":"Nom","company":"Société","email":"E-mail","phone":"Téléphone","interest":"Objet de la demande","qty":"Quantité ou surface","msg":"Détails"},"suggest":{"en":{"text":"This page is also available in English","go":"View in English","url":"/"},"zh":{"text":"本页面有中文版","go":"查看中文版","url":"/zh/"},"pt":{"text":"Esta página também está disponível em português","go":"Ver em português","url":"/pt/"}}};</script>
-<link rel="stylesheet" href="/assets/style.css">
+<script>window.I18N = {"lang":"fr","mail":{"subject":"Demande de renseignements","name":"Nom","company":"Société","email":"E-mail","phone":"Téléphone","interest":"Objet de la demande","qty":"Quantité ou surface","msg":"Détails","invalidName":"Indiquez votre nom.","invalidEmail":"Vérifiez l’adresse e-mail.","invalidPhone":"Vérifiez le numéro et l’indicatif.","copied":"Demande copiée. Collez-la dans un e-mail à","manual":"Copiez le texte ci-dessous et envoyez-le à","opened":"Envoyez le message dans votre messagerie. Si elle ne s’ouvre pas, copiez le texte et envoyez-le à"},"suggest":{"en":{"text":"English available","go":"View in English","url":"/"},"zh":{"text":"本页有中文版","go":"切换中文","url":"/zh/"},"pt":{"text":"Versão portuguesa","go":"Ver em português","url":"/pt/"}}};</script>
+<link rel="stylesheet" href="/assets/style.css?v=cca82ad9b2">
 </head>
 <body>
 
@@ -48,7 +48,7 @@
     </nav>
 
     <div class="lang" id="lang">
-      <button class="lang-btn" id="langBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="langMenu" aria-label="Language · 语言 · Langue · Idioma">
+      <button class="lang-btn" id="langBtn" type="button" aria-expanded="false" aria-controls="langMenu" aria-label="Language · 语言 · Langue · Idioma">
         <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>
         <span>FR</span>
         <svg class="icon chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
@@ -66,22 +66,28 @@
     </button>
   </div>
 </header>
+<div class="lang-suggest" id="langSuggest" hidden>
+  <p id="langSuggestText"></p>
+  <a id="langSuggestLink" href="#"></a>
+  <button type="button" id="langSuggestClose" aria-label="Fermer"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</div>
 
 <main id="main">
   <!-- Hero -->
   <section class="hero">
     <picture class="hero-media">
-      <source type="image/webp" media="(max-width: 700px)" srcset="/assets/img/hero-pivot-wheat-sm.webp">
+      <source type="image/webp" media="(max-width: 700px)" srcset="/assets/img/hero-pivot-wheat-mobile.webp">
       <source type="image/webp" srcset="/assets/img/hero-pivot-wheat-lg.webp">
       <img src="/assets/img/hero-pivot-wheat-lg.jpg" alt="Blé mûr sous un pivot central" width="1600" height="1200" fetchpriority="high">
     </picture>
     <div class="wrap hero-inner">
       <p class="eyebrow eyebrow-light">Malawi · Agriculture à grande échelle · Location de matériel</p>
       <h1>Céréales et semences de qualité, produites au Malawi</h1>
-      <p class="lead">Sycamore Agritech Limited gère de grandes exploitations agricoles au Malawi. Nous y cultivons du blé irrigué par pivot central, du sorgho et du maïs destiné à la production de semences. Nous possédons un parc complet de matériel agricole moderne, que nous utilisons sur nos propres parcelles et proposons également à la location.</p>
+      <p class="lead">Nous cultivons au Malawi du blé irrigué, du sorgho et du maïs de semence. Achetez nos céréales, louez du matériel avec chauffeur ou préparez une commande à l’export.</p>
       <div class="hero-actions">
-        <a class="btn btn-gold" href="#farming">Découvrir nos exploitations</a>
+        <a class="btn btn-gold" href="#supply">Acheter des céréales</a>
         <a class="btn btn-outline-light" href="/fr/machinery-hire/">Louer du matériel</a>
+        <a class="btn btn-outline-light" href="/fr/agricultural-products/#products">Catalogue export</a>
       </div>
       <ul class="hero-tags">
         <li>Blé</li>
@@ -98,7 +104,7 @@
   <section class="biz" aria-label="Nos activités">
     <div class="wrap biz-grid">
       <a class="biz-card" href="#farming">
-        <picture><source type="image/webp" sizes="(max-width: 1000px) 40vw, 380px" srcset="/assets/img/wheat-growing-sm.webp 800w, /assets/img/wheat-growing-lg.webp 1210w"><img src="/assets/img/wheat-growing-lg.jpg" width="1210" height="1614" alt="" loading="lazy" decoding="async" style="object-position: 50% 45%"></picture>
+        <picture><source type="image/webp" srcset="/assets/img/wheat-growing-card.webp"><img width="480" height="270" alt="" src="/assets/img/wheat-growing-lg.jpg" loading="lazy" fetchpriority="low" decoding="async" style="object-position: 50% 45%"></picture>
         <div class="biz-body">
           <h2 class="h3">Production agricole</h2>
           <p>Du blé irrigué, ainsi que du sorgho et du maïs de semence, gérés en interne de la préparation du sol jusqu'au stockage.</p>
@@ -106,7 +112,7 @@
         </div>
       </a>
       <a class="biz-card" href="/fr/machinery-hire/">
-        <picture><source type="image/webp" sizes="(max-width: 1000px) 40vw, 380px" srcset="/assets/img/disc-plough-field-sm.webp 800w, /assets/img/disc-plough-field-lg.webp 1600w"><img src="/assets/img/disc-plough-field-lg.jpg" width="1600" height="1066" alt="" loading="lazy" decoding="async" style="object-position: 55% 70%"></picture>
+        <picture><source type="image/webp" srcset="/assets/img/disc-plough-field-card.webp"><img width="480" height="270" alt="" src="/assets/img/disc-plough-field-lg.jpg" loading="lazy" fetchpriority="low" decoding="async" style="object-position: 55% 70%"></picture>
         <div class="biz-body">
           <h2 class="h3">Location de matériel</h2>
           <p>Tracteurs et matériel de préparation du sol, de semis, de pulvérisation, de récolte et d'irrigation, conduits par nos propres opérateurs partout au Malawi.</p>
@@ -114,7 +120,7 @@
         </div>
       </a>
       <a class="biz-card" href="#supply">
-        <picture><source type="image/webp" sizes="(max-width: 1000px) 40vw, 380px" srcset="/assets/img/sorghum-field-sm.webp 800w, /assets/img/sorghum-field-lg.webp 1448w"><img src="/assets/img/sorghum-field-lg.jpg" width="1448" height="1086" alt="" loading="lazy" decoding="async" style="object-position: 50% 70%"></picture>
+        <picture><source type="image/webp" srcset="/assets/img/sorghum-field-card.webp"><img width="480" height="270" alt="" src="/assets/img/sorghum-field-lg.jpg" loading="lazy" fetchpriority="low" decoding="async" style="object-position: 50% 70%"></picture>
         <div class="biz-body">
           <h2 class="h3">Fourniture de blé et de sorgho</h2>
           <p>Un approvisionnement régulier en blé et en sorgho issus de nos propres exploitations, pour les minoteries, les brasseries et d'autres entreprises.</p>
@@ -122,7 +128,7 @@
         </div>
       </a>
       <a class="biz-card" href="/fr/agricultural-products/">
-        <picture><source type="image/webp" sizes="(max-width: 1000px) 40vw, 380px" srcset="/assets/img/planter-muken-sm.webp 800w, /assets/img/planter-muken-lg.webp 1600w"><img src="/assets/img/planter-muken-lg.jpg" width="1600" height="1200" alt="" loading="lazy" decoding="async" style="object-position: 58% 58%"></picture>
+        <picture><source type="image/webp" srcset="/assets/img/warehouse-inspection-card.webp"><img width="480" height="270" alt="" src="/assets/img/warehouse-inspection-lg.jpg" loading="lazy" fetchpriority="low" decoding="async" style="object-position: 58% 58%"></picture>
         <div class="biz-body">
           <h2 class="h3">Négoce de produits agricoles</h2>
           <p>Approvisionnement en légumineuses, oléagineux, fruits à coque, céréales et produits de spécialité du Malawi, pour des acheteurs au Malawi comme à l'étranger.</p>
@@ -241,7 +247,7 @@
             <h3>Blé</h3>
             <p>Cultivé sous irrigation pour la meunerie et la transformation alimentaire. Le Malawi importe la quasi-totalité de son blé : le produire sur place contribue à réduire la dépendance aux importations.</p>
             <ul class="tags"><li>Irrigué</li><li>Minoteries</li><li>Agroalimentaire</li></ul>
-            <a class="crop-link" href="#contact" data-product="wheat">Demander un devis pour le blé →</a>
+            <a class="crop-link" href="#inquiry" data-product="wheat">Demander un devis pour le blé →</a>
           </div>
         </article>
         <article class="crop">
@@ -250,7 +256,7 @@
             <h3>Sorgho</h3>
             <p>Une céréale rustique, tolérante à la sécheresse, utilisée en brasserie, dans l'agroalimentaire et pour l'alimentation animale, et fournie selon les spécifications de chaque client.</p>
             <ul class="tags"><li>Tolérant à la sécheresse</li><li>Brasserie</li><li>Alimentation animale</li></ul>
-            <a class="crop-link" href="#contact" data-product="sorghum">Demander un devis pour le sorgho →</a>
+            <a class="crop-link" href="#inquiry" data-product="sorghum">Demander un devis pour le sorgho →</a>
           </div>
         </article>
         <article class="crop">
@@ -259,7 +265,7 @@
             <h3>Maïs de semence</h3>
             <p>Cultivé selon les normes de la production semencière afin de préserver la pureté et la qualité des semences : parcelles isolées, castration (détasselage) au bon moment, élimination des plantes hors type (épuration), récolte et stockage séparés.</p>
             <ul class="tags"><li>Production de semences hybrides</li><li>Entreprises semencières</li><li>Contrôle de pureté</li></ul>
-            <a class="crop-link" href="#contact" data-product="seed">Discuter de la production de semences →</a>
+            <a class="crop-link" href="#inquiry" data-product="seed">Discuter de la production de semences →</a>
           </div>
         </article>
       </div>
@@ -276,7 +282,7 @@
           <p class="lead-dark">Sycamore Agritech Limited met à la location son propre parc de matériel agricole, qui couvre la préparation du sol, le semis, la pulvérisation, la récolte et l'irrigation. Ce matériel est bien entretenu et chaque machine est conduite par l'un de nos opérateurs expérimentés. Nous intervenons partout au Malawi : les exploitations, les domaines agricoles et les coopératives peuvent ainsi réaliser leurs travaux à temps.</p>
           <div class="hire-actions">
             <a class="btn btn-primary" href="/fr/machinery-hire/">Voir notre parc et les modalités de location</a>
-            <a class="btn btn-ghost" href="#contact" data-product="hire">Réserver du matériel</a>
+            <a class="btn btn-ghost" href="#inquiry" data-product="hire">Réserver du matériel</a>
           </div>
         </div>
         <figure class="hire-photo">
@@ -312,10 +318,10 @@
         </li>
       </ul>
       <div class="fleet-strip">
-        <a class="fleet-thumb" href="/fr/machinery-hire/#fleet"><picture><source type="image/webp" sizes="240px" srcset="/assets/img/tractor-lovol-2204-sm.webp 800w, /assets/img/tractor-lovol-2204-lg.webp 1448w"><img src="/assets/img/tractor-lovol-2204-lg.jpg" width="1448" height="1086" alt="" loading="lazy" decoding="async"></picture><span><small>LOVOL 2204</small>Tracteur de forte puissance</span></a>
-        <a class="fleet-thumb" href="/fr/machinery-hire/#fleet"><picture><source type="image/webp" sizes="240px" srcset="/assets/img/planter-muken-sm.webp 800w, /assets/img/planter-muken-lg.webp 1600w"><img src="/assets/img/planter-muken-lg.jpg" width="1600" height="1200" alt="" loading="lazy" decoding="async"></picture><span><small>MUKEN</small>Semoir de précision</span></a>
-        <a class="fleet-thumb" href="/fr/machinery-hire/#fleet"><picture><source type="image/webp" sizes="240px" srcset="/assets/img/boom-sprayers-sm.webp 800w, /assets/img/boom-sprayers-lg.webp 1600w"><img src="/assets/img/boom-sprayers-lg.jpg" width="1600" height="1200" alt="" loading="lazy" decoding="async"></picture><span><small>3 unités</small>Pulvérisateurs à rampe portés</span></a>
-        <a class="fleet-thumb" href="/fr/machinery-hire/#fleet"><picture><source type="image/webp" sizes="240px" srcset="/assets/img/excavator-maxpower-sm.webp 800w, /assets/img/excavator-maxpower-lg.webp 1080w"><img src="/assets/img/excavator-maxpower-lg.jpg" width="1080" height="810" alt="" loading="lazy" decoding="async"></picture><span><small>MAXPOWER ME80-9</small>Pelle hydraulique sur chenilles</span></a>
+        <a class="fleet-thumb" href="/fr/machinery-hire/#machine-lovol"><picture><source type="image/webp" sizes="240px" srcset="/assets/img/tractor-lovol-2204-sm.webp 800w, /assets/img/tractor-lovol-2204-lg.webp 1448w"><img src="/assets/img/tractor-lovol-2204-lg.jpg" width="1448" height="1086" alt="" loading="lazy" decoding="async"></picture><span><small>LOVOL 2204</small>Tracteur de forte puissance</span></a>
+        <a class="fleet-thumb" href="/fr/machinery-hire/#machine-planter"><picture><source type="image/webp" sizes="240px" srcset="/assets/img/planter-muken-sm.webp 800w, /assets/img/planter-muken-lg.webp 1600w"><img src="/assets/img/planter-muken-lg.jpg" width="1600" height="1200" alt="" loading="lazy" decoding="async"></picture><span><small>MUKEN</small>Semoir de précision</span></a>
+        <a class="fleet-thumb" href="/fr/machinery-hire/#machine-sprayer"><picture><source type="image/webp" sizes="240px" srcset="/assets/img/boom-sprayers-sm.webp 800w, /assets/img/boom-sprayers-lg.webp 1600w"><img src="/assets/img/boom-sprayers-lg.jpg" width="1600" height="1200" alt="" loading="lazy" decoding="async"></picture><span><small>3 unités</small>Pulvérisateurs à rampe portés</span></a>
+        <a class="fleet-thumb" href="/fr/machinery-hire/#machine-exc"><picture><source type="image/webp" sizes="240px" srcset="/assets/img/excavator-maxpower-sm.webp 800w, /assets/img/excavator-maxpower-lg.webp 1080w"><img src="/assets/img/excavator-maxpower-lg.jpg" width="1080" height="810" alt="" loading="lazy" decoding="async"></picture><span><small>MAXPOWER ME80-9</small>Pelle hydraulique sur chenilles</span></a>
         <a class="fleet-more" href="/fr/machinery-hire/#fleet"><strong>Voir les 9 types de machines à louer</strong><span>→</span></a>
       </div>
       <div class="hire-cta">
@@ -324,7 +330,7 @@
           <p>Le matériel est très sollicité pendant la préparation du sol et les semis. Indiquez-nous vos besoins et nous vous confirmerons un créneau dans les meilleurs délais.</p>
         </div>
         <div class="hire-cta-actions">
-          <a class="btn btn-gold" href="#contact" data-product="hire">Réserver du matériel</a>
+          <a class="btn btn-gold" href="#inquiry" data-product="hire">Réserver du matériel</a>
           <a class="btn btn-outline-light" href="tel:+265999947228">Appeler le +265 999 947 228</a>
         </div>
       </div>
@@ -365,7 +371,11 @@
           <li>Grossistes et négociants</li>
           <li>Exploitations, domaines agricoles et coopératives (location de matériel)</li>
         </ul>
-        <a class="crop-link" href="/fr/agricultural-products/">Voir le catalogue →</a>
+        <div class="supply-links">
+          <a class="btn btn-primary" href="#inquiry" data-product="wheat">Demander un devis pour le blé</a>
+          <a class="btn btn-ghost" href="#inquiry" data-product="sorghum">Demander un devis pour le sorgho</a>
+        </div>
+        <a class="crop-link" href="/fr/agricultural-products/#products">Voir le catalogue →</a>
       </div>
       <figure class="supply-photo">
         <picture><source type="image/webp" sizes="(max-width: 1000px) 100vw, 560px" srcset="/assets/img/warehouse-inspection-sm.webp 800w, /assets/img/warehouse-inspection-lg.webp 1080w"><img src="/assets/img/warehouse-inspection-lg.jpg" width="1080" height="720" alt="Stockage et contrôle" loading="lazy" decoding="async" style="object-position: 55% 60%"></picture>
@@ -384,7 +394,7 @@
       <div class="pillar-grid flat">
         <div class="pillar">
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-9"/><path d="M12 12c0-4 3-7 7-7 0 4-3 7-7 7zM12 14.5c0-3-2.5-5.5-6-5.5 0 3 2.5 5.5 6 5.5z"/><path d="M5 21h14"/></svg>
-          <h3>Nos propres exploitations</h3><p>Le blé, le sorgho et le maïs de semence que nous fournissons sont cultivés sur des exploitations que nous gérons nous-mêmes : vous savez ainsi d'où ils viennent.</p>
+          <h3>Nos propres exploitations</h3><p>Nous cultivons le blé, le sorgho et le maïs de semence dans nos fermes. Pour le négoce, nous travaillons aussi avec des producteurs locaux. Demandez-nous l’origine de votre lot.</p>
         </div>
         <div class="pillar">
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c3 4 6 7.5 6 11a6 6 0 0 1-12 0c0-3.5 3-7 6-11z"/><path d="M9.5 14.5a2.5 2.5 0 0 0 2.5 2.5"/></svg>
@@ -480,23 +490,8 @@
         </a>
       </div>
 
-      <form class="inquiry" id="inquiry" novalidate>
-        <div class="field">
-          <label for="f-name">Nom <b>*</b></label>
-          <input id="f-name" name="fullname" type="text" autocomplete="name" required>
-        </div>
-        <div class="field">
-          <label for="f-company">Société</label>
-          <input id="f-company" name="company" type="text" autocomplete="organization">
-        </div>
-        <div class="field">
-          <label for="f-email">E-mail <b>*</b></label>
-          <input id="f-email" name="email" type="email" autocomplete="email" required>
-        </div>
-        <div class="field">
-          <label for="f-phone">Téléphone (facultatif)</label>
-          <input id="f-phone" name="phone" type="tel" autocomplete="tel">
-        </div>
+      <div id="inquiry">
+      <form class="inquiry" id="quoteForm" tabindex="-1" method="post" hidden>
         <div class="field field-wide">
           <label for="f-product">Objet de la demande</label>
           <select id="f-product" name="product">
@@ -504,23 +499,84 @@
             <option value="sorghum">Sorgho</option>
             <option value="seed">Maïs de semence</option>
             <option value="hire">Location de matériel</option>
-            <option value="trade">Produits agricoles (approvisionnement et export)</option>
+            <option value="trade">Négoce et export</option>
             <option value="other">Autre</option>
           </select>
         </div>
-        <div class="field field-wide">
-          <label for="f-qty">Quantité ou surface</label>
-          <input id="f-qty" name="quantity" type="text" placeholder="Ex. : 50 tonnes ou 20 hectares">
+        <div class="field field-wide" data-for="hire">
+          <label for="f-machine">Machine ou outil</label>
+          <select id="f-machine" name="machine" aria-describedby="machineName"><option value="">Choisissez ou précisez ci-dessous</option><option value="lovol" data-description="LOVOL 2204 · Tracteur de forte puissance">LOVOL 2204</option><option value="tk" data-description="TK854 · Tracteur polyvalent">TK854</option><option value="plough" data-description="7 disques · Charrue à disques lourde">Labour</option><option value="sub" data-description="À dents multiples · Sous-soleuse (décompacteur)">Sous-solage</option><option value="planter" data-description="MUKEN · Semoir de précision">MUKEN</option><option value="sprayer" data-description="3 unités · Pulvérisateurs à rampe portés">Pulvérisation</option><option value="combine" data-description="Fengshen 4LZ-13 · Moissonneuse-batteuse">Fengshen 4LZ-13</option><option value="reel" data-description="VODAR · Enrouleur d&#x27;irrigation">VODAR</option><option value="exc" data-description="MAXPOWER ME80-9 · Pelle hydraulique sur chenilles">MAXPOWER ME80-9</option></select>
+          <small id="machineName" class="muted"></small>
+        </div>
+        <div class="field field-wide" data-for="trade">
+          <label for="f-crop">Produit</label>
+          <select id="f-crop" name="crop"><option value="">Choisissez ou précisez ci-dessous</option><option value="pigeonpea">Pois d'Angole</option><option value="groundnut">Arachides</option><option value="soybean">Soja</option><option value="beans">Haricots secs</option><option value="cowpea">Niébé</option><option value="sesame">Sésame</option><option value="sunflower">Graines de tournesol</option><option value="macadamia">Noix de macadamia</option><option value="cotton">Coton fibre</option><option value="rice">Riz</option><option value="sorghum">Sorgho</option><option value="maize">Maïs</option><option value="chilli">Piment oiseau</option><option value="paprika">Paprika</option><option value="coffee">Café</option><option value="tea">Thé</option><option value="sugar">Sucre</option><option value="honey">Miel</option><option value="cassava">Manioc</option><option value="mango">Mangues</option><option value="vegetables">Légumes</option></select>
+        </div>
+        <div class="field" data-for="hire">
+          <label for="f-job">Travaux souhaités</label>
+          <input id="f-job" name="job" maxlength="100">
+        </div>
+        <div class="field" data-for="hire">
+          <label for="f-date">Date de début souhaitée</label>
+          <input id="f-date" name="date" type="date">
+        </div>
+        <div class="field" data-for="hire">
+          <label for="f-place">Lieu / district</label>
+          <input id="f-place" name="place" maxlength="140">
+        </div>
+        <div class="field" data-for="wheat sorghum seed trade">
+          <label for="f-port">Lieu de livraison ou port</label>
+          <input id="f-port" name="port" maxlength="140">
+        </div>
+        <div class="field">
+          <label for="f-qty" data-area="Surface (ha ou acres)" data-other="Quantité ou surface" data-tonnes="Quantité et unité">Quantité ou surface</label>
+          <input id="f-qty" name="quantity" maxlength="80">
+        </div>
+        <div class="field" data-for="wheat sorghum seed trade">
+          <label for="f-month">Mois de livraison</label>
+          <input id="f-month" name="month" type="month">
+        </div>
+        <div class="field" data-for="wheat sorghum seed trade">
+          <label for="f-spec">Qualité, emballage ou incoterm</label>
+          <input id="f-spec" name="spec" maxlength="200">
         </div>
         <div class="field field-wide">
           <label for="f-msg">Détails</label>
-          <textarea id="f-msg" name="message" rows="4" placeholder="Variété ou spécifications, type de travaux, lieu, dates souhaitées, etc."></textarea>
+          <textarea id="f-msg" name="message" rows="3" maxlength="1500" placeholder="Autres précisions"></textarea>
+        </div>
+        <div class="field">
+          <label for="f-name">Nom <b>*</b></label>
+          <input id="f-name" name="fullname" type="text" maxlength="90" autocomplete="name" aria-describedby="err-name" required>
+          <small id="err-name" class="error" hidden></small>
+        </div>
+        <div class="field">
+          <label for="f-company">Société</label>
+          <input id="f-company" name="company" maxlength="120" autocomplete="organization">
+        </div>
+        <p class="field-wide form-note" id="replyHelp">Indiquez une adresse e-mail ou un numéro de téléphone pour la réponse.</p>
+        <div class="field">
+          <label for="f-email">E-mail</label>
+          <input id="f-email" name="email" type="email" maxlength="200" autocomplete="email" aria-describedby="replyHelp err-email">
+          <small id="err-email" class="error" hidden></small>
+        </div>
+        <div class="field">
+          <label for="f-phone">Téléphone</label>
+          <input id="f-phone" name="phone" type="tel" maxlength="32" autocomplete="tel" aria-describedby="replyHelp err-phone">
+          <small id="err-phone" class="error" hidden></small>
         </div>
         <div class="field-wide form-foot">
-          <button class="btn btn-primary" type="submit">Envoyer la demande</button>
-          <p class="form-note">Votre application de messagerie s'ouvrira avec votre message et notre adresse préremplis ; il vous suffira de cliquer sur Envoyer.</p>
+          <button class="btn btn-primary" type="submit">Ouvrir la messagerie</button>
+          <button class="btn btn-ghost" type="button" id="copyEnquiry">Copier la demande</button>
+        </div>
+        <p class="field-wide form-note">Envoyez le brouillon dans votre messagerie ou copiez-le dans un e-mail. Cette page n’envoie ni ne conserve votre demande. <a href="mailto:reception@sycamoreagritech.com">reception@sycamoreagritech.com</a></p>
+        <p class="field-wide" role="status" id="formStatus"></p>
+        <div class="field field-wide" id="draftBox" hidden>
+          <label for="draft">Détails</label>
+          <textarea rows="6" id="draft" readonly></textarea>
         </div>
       </form>
+      <noscript><a href="mailto:reception@sycamoreagritech.com">reception@sycamoreagritech.com</a></noscript>
+      </div>
     </div>
   </section>
 </main>
@@ -529,9 +585,9 @@
   <div class="wrap footer-inner">
     <div>
       <a class="brand brand-light" href="/fr/" aria-label="Sycamore Agritech Limited">
-        <img class="brand-mark" src="/assets/logo-mark-light.png" alt="" width="48" height="48">
+        <img class="brand-mark" loading="lazy" src="/assets/logo-mark-light.png" alt="" width="48" height="48">
         <span class="brand-text">
-          <img class="brand-word" src="/assets/logo-wordmark-light.png" alt="Sycamore" width="198" height="20">
+          <img class="brand-word" loading="lazy" src="/assets/logo-wordmark-light.png" alt="Sycamore" width="198" height="20">
           <span class="brand-sub"><span>Agritech Limited</span></span>
         </span>
       </a>
@@ -541,6 +597,7 @@
       <a href="/fr/#farming">Cultures</a>
       <a href="/fr/machinery-hire/">Location</a>
       <a href="/fr/agricultural-products/">Négoce</a>
+      <a href="/assets/Sycamore-Catalogue.pdf" download>Présentation et catalogue (PDF en anglais)</a>
       <a href="/fr/#supply">Fourniture</a>
       <a href="/fr/#gallery">Nos exploitations et notre matériel</a>
       <a href="/fr/#about">À propos</a>
@@ -560,11 +617,7 @@
   </div>
 </footer>
 
-<div class="lang-suggest" id="langSuggest" hidden>
-  <p id="langSuggestText"></p>
-  <a id="langSuggestLink" href="#"></a>
-  <button type="button" id="langSuggestClose" aria-label="Fermer"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-</div>
+
 
 <dialog class="lightbox" id="lightbox" aria-label="Nos exploitations et notre matériel">
   <button class="lb-btn lb-close" type="button" aria-label="Fermer"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
@@ -576,7 +629,7 @@
   </figure>
 </dialog>
 
-<script src="/assets/main.js"></script>
+<script src="/assets/main.js?v=ef1f6ed32a"></script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "26534ffaa7384bb39af62870fae89516"}'></script>
 </body>
 </html>

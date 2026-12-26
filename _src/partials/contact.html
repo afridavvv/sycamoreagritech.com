@@ -23,23 +23,8 @@
         </a>
       </div>
 
-      <form class="inquiry" id="inquiry" novalidate>
-        <div class="field">
-          <label for="f-name">{{t:form.name}} <b>*</b></label>
-          <input id="f-name" name="fullname" type="text" autocomplete="name" required>
-        </div>
-        <div class="field">
-          <label for="f-company">{{t:form.company}}</label>
-          <input id="f-company" name="company" type="text" autocomplete="organization">
-        </div>
-        <div class="field">
-          <label for="f-email">{{t:form.email}} <b>*</b></label>
-          <input id="f-email" name="email" type="email" autocomplete="email" required>
-        </div>
-        <div class="field">
-          <label for="f-phone">{{t:form.phone}}</label>
-          <input id="f-phone" name="phone" type="tel" autocomplete="tel">
-        </div>
+      <div id="inquiry">
+      <form class="inquiry" id="quoteForm" tabindex="-1" method="post" hidden>
         <div class="field field-wide">
           <label for="f-product">{{t:form.interest}}</label>
           <select id="f-product" name="product">
@@ -51,18 +36,79 @@
             <option value="other"{{selected:other}}>{{t:opt.other}}</option>
           </select>
         </div>
-        <div class="field field-wide">
-          <label for="f-qty">{{t:form.qty}}</label>
-          <input id="f-qty" name="quantity" type="text" placeholder="{{attr:form.qtyPh}}">
+        <div class="field field-wide" data-for="hire">
+          <label for="f-machine">{{t:form.machine}}</label>
+          <select id="f-machine" name="machine" aria-describedby="machineName"><option value="">{{t:form.pick}}</option>{{machines}}</select>
+          <small id="machineName" class="muted"></small>
+        </div>
+        <div class="field field-wide" data-for="trade">
+          <label for="f-crop">{{t:form.crop}}</label>
+          <select id="f-crop" name="crop"><option value="">{{t:form.pick}}</option>{{commodities}}</select>
+        </div>
+        <div class="field" data-for="hire">
+          <label for="f-job">{{t:form.job}}</label>
+          <input id="f-job" name="job" maxlength="100">
+        </div>
+        <div class="field" data-for="hire">
+          <label for="f-date">{{t:form.date}}</label>
+          <input id="f-date" name="date" type="date">
+        </div>
+        <div class="field" data-for="hire">
+          <label for="f-place">{{t:form.place}}</label>
+          <input id="f-place" name="place" maxlength="140">
+        </div>
+        <div class="field" data-for="wheat sorghum seed trade">
+          <label for="f-port">{{t:form.port}}</label>
+          <input id="f-port" name="port" maxlength="140">
+        </div>
+        <div class="field">
+          <label for="f-qty" data-area="{{attr:form.area}}" data-other="{{attr:form.qty}}" data-tonnes="{{attr:form.tonnes}}">{{t:form.qty}}</label>
+          <input id="f-qty" name="quantity" maxlength="80">
+        </div>
+        <div class="field" data-for="wheat sorghum seed trade">
+          <label for="f-month">{{t:form.month}}</label>
+          <input id="f-month" name="month" type="month">
+        </div>
+        <div class="field" data-for="wheat sorghum seed trade">
+          <label for="f-spec">{{t:form.spec}}</label>
+          <input id="f-spec" name="spec" maxlength="200">
         </div>
         <div class="field field-wide">
           <label for="f-msg">{{t:form.msg}}</label>
-          <textarea id="f-msg" name="message" rows="4" placeholder="{{attr:form.msgPh}}"></textarea>
+          <textarea id="f-msg" name="message" rows="3" maxlength="1500" placeholder="{{attr:form.extra}}"></textarea>
+        </div>
+        <div class="field">
+          <label for="f-name">{{t:form.name}} <b>*</b></label>
+          <input id="f-name" name="fullname" type="text" maxlength="90" autocomplete="name" aria-describedby="err-name" required>
+          <small id="err-name" class="error" hidden></small>
+        </div>
+        <div class="field">
+          <label for="f-company">{{t:form.company}}</label>
+          <input id="f-company" name="company" maxlength="120" autocomplete="organization">
+        </div>
+        <p class="field-wide form-note" id="replyHelp">{{t:form.reply}}</p>
+        <div class="field">
+          <label for="f-email">{{t:form.email}}</label>
+          <input id="f-email" name="email" type="email" maxlength="200" autocomplete="email" aria-describedby="replyHelp err-email">
+          <small id="err-email" class="error" hidden></small>
+        </div>
+        <div class="field">
+          <label for="f-phone">{{t:form.phone}}</label>
+          <input id="f-phone" name="phone" type="tel" maxlength="32" autocomplete="tel" aria-describedby="replyHelp err-phone">
+          <small id="err-phone" class="error" hidden></small>
         </div>
         <div class="field-wide form-foot">
           <button class="btn btn-primary" type="submit">{{t:form.submit}}</button>
-          <p class="form-note">{{t:form.note}}</p>
+          <button class="btn btn-ghost" type="button" id="copyEnquiry">{{t:form.copy}}</button>
+        </div>
+        <p class="field-wide form-note">{{t:form.note}} <a href="mailto:reception@sycamoreagritech.com">reception@sycamoreagritech.com</a></p>
+        <p class="field-wide" role="status" id="formStatus"></p>
+        <div class="field field-wide" id="draftBox" hidden>
+          <label for="draft">{{t:form.msg}}</label>
+          <textarea rows="6" id="draft" readonly></textarea>
         </div>
       </form>
+      <noscript><a href="mailto:reception@sycamoreagritech.com">reception@sycamoreagritech.com</a></noscript>
+      </div>
     </div>
   </section>

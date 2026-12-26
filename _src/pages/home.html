@@ -1,7 +1,7 @@
   <!-- Hero -->
   <section class="hero">
     <picture class="hero-media">
-      <source type="image/webp" media="(max-width: 700px)" srcset="/assets/img/hero-pivot-wheat-sm.webp">
+      <source type="image/webp" media="(max-width: 700px)" srcset="/assets/img/hero-pivot-wheat-mobile.webp">
       <source type="image/webp" srcset="/assets/img/hero-pivot-wheat-lg.webp">
       <img src="/assets/img/hero-pivot-wheat-lg.jpg" alt="{{attr:cap.hero-pivot-wheat}}" width="1600" height="1200" fetchpriority="high">
     </picture>
@@ -10,8 +10,9 @@
       <h1>{{raw:hero.h1}}</h1>
       <p class="lead">{{t:hero.lead}}</p>
       <div class="hero-actions">
-        <a class="btn btn-gold" href="#farming">{{t:hero.cta1}}</a>
+        <a class="btn btn-gold" href="#supply">{{t:hero.buy}}</a>
         <a class="btn btn-outline-light" href="{{hirepage}}">{{t:hero.cta2}}</a>
+        <a class="btn btn-outline-light" href="{{tradepage}}#products">{{t:hero.export}}</a>
       </div>
       <ul class="hero-tags">
         <li>{{t:hero.tag.wheat}}</li>
@@ -28,7 +29,7 @@
   <section class="biz" aria-label="{{attr:biz.label}}">
     <div class="wrap biz-grid">
       <a class="biz-card" href="#farming">
-        {{pic:wheat-growing|(max-width: 1000px) 40vw, 380px|50% 45%|decor}}
+        {{card:wheat-growing|50% 45%}}
         <div class="biz-body">
           <h2 class="h3">{{t:biz.farming.title}}</h2>
           <p>{{t:biz.farming.text}}</p>
@@ -36,7 +37,7 @@
         </div>
       </a>
       <a class="biz-card" href="{{hirepage}}">
-        {{pic:disc-plough-field|(max-width: 1000px) 40vw, 380px|55% 70%|decor}}
+        {{card:disc-plough-field|55% 70%}}
         <div class="biz-body">
           <h2 class="h3">{{t:biz.hire.title}}</h2>
           <p>{{t:biz.hire.text}}</p>
@@ -44,7 +45,7 @@
         </div>
       </a>
       <a class="biz-card" href="#supply">
-        {{pic:sorghum-field|(max-width: 1000px) 40vw, 380px|50% 70%|decor}}
+        {{card:sorghum-field|50% 70%}}
         <div class="biz-body">
           <h2 class="h3">{{t:biz.supply.title}}</h2>
           <p>{{t:biz.supply.text}}</p>
@@ -52,7 +53,7 @@
         </div>
       </a>
       <a class="biz-card" href="{{tradepage}}">
-        {{pic:planter-muken|(max-width: 1000px) 40vw, 380px|58% 58%|decor}}
+        {{card:warehouse-inspection|58% 58%}}
         <div class="biz-body">
           <h2 class="h3">{{t:biz.trade.title}}</h2>
           <p>{{t:biz.trade.text}}</p>
@@ -137,7 +138,7 @@
             <h3>{{t:crops.wheat.title}}</h3>
             <p>{{t:crops.wheat.text}}</p>
             <ul class="tags"><li>{{t:crops.wheat.tag1}}</li><li>{{t:crops.wheat.tag2}}</li><li>{{t:crops.wheat.tag3}}</li></ul>
-            <a class="crop-link" href="#contact" data-product="wheat">{{t:crops.wheat.link}} →</a>
+            <a class="crop-link" href="#inquiry" data-product="wheat">{{t:crops.wheat.link}} →</a>
           </div>
         </article>
         <article class="crop">
@@ -146,7 +147,7 @@
             <h3>{{t:crops.sorghum.title}}</h3>
             <p>{{t:crops.sorghum.text}}</p>
             <ul class="tags"><li>{{t:crops.sorghum.tag1}}</li><li>{{t:crops.sorghum.tag2}}</li><li>{{t:crops.sorghum.tag3}}</li></ul>
-            <a class="crop-link" href="#contact" data-product="sorghum">{{t:crops.sorghum.link}} →</a>
+            <a class="crop-link" href="#inquiry" data-product="sorghum">{{t:crops.sorghum.link}} →</a>
           </div>
         </article>
         <article class="crop">
@@ -155,7 +156,7 @@
             <h3>{{t:crops.seed.title}}</h3>
             <p>{{t:crops.seed.text}}</p>
             <ul class="tags"><li>{{t:crops.seed.tag1}}</li><li>{{t:crops.seed.tag2}}</li><li>{{t:crops.seed.tag3}}</li></ul>
-            <a class="crop-link" href="#contact" data-product="seed">{{t:crops.seed.link}} →</a>
+            <a class="crop-link" href="#inquiry" data-product="seed">{{t:crops.seed.link}} →</a>
           </div>
         </article>
       </div>
@@ -172,7 +173,7 @@
           <p class="lead-dark">{{t:hire.lead}}</p>
           <div class="hire-actions">
             <a class="btn btn-primary" href="{{hirepage}}">{{t:hire.more}}</a>
-            <a class="btn btn-ghost" href="#contact" data-product="hire">{{t:hire.cta1}}</a>
+            <a class="btn btn-ghost" href="#inquiry" data-product="hire">{{t:hire.cta1}}</a>
           </div>
         </div>
         <figure class="hire-photo">
@@ -226,7 +227,11 @@
           <li>{{t:cust.trade}}</li>
           <li>{{t:cust.farms}}</li>
         </ul>
-        <a class="crop-link" href="{{tradepage}}">{{t:biz.trade.more}} →</a>
+        <div class="supply-links">
+          <a class="btn btn-primary" href="#inquiry" data-product="wheat">{{t:crops.wheat.link}}</a>
+          <a class="btn btn-ghost" href="#inquiry" data-product="sorghum">{{t:crops.sorghum.link}}</a>
+        </div>
+        <a class="crop-link" href="{{tradepage}}#products">{{t:biz.trade.more}} →</a>
       </div>
       <figure class="supply-photo">
         {{pic:warehouse-inspection|(max-width: 1000px) 100vw, 560px|55% 60%}}
