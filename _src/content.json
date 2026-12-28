@@ -1006,13 +1006,13 @@
   "note": "textarea placeholder"
  },
  "form.submit": {
-  "zh": "打开邮件应用",
-  "en": "Open email app",
+  "zh": "提交询盘",
+  "en": "Send enquiry",
   "note": "button"
  },
  "form.note": {
-  "zh": "请在邮件应用中确认发送，或复制询盘后自行发邮件。网页不会自动发送或保存询盘。",
-  "en": "Send the draft in your email app or copy it to your own email. This page does not send or save your enquiry."
+  "zh": "我们使用位于爱尔兰的 Supabase 保存您提交的询盘，用于回复和跟进。请保留询盘编号。您也可通过 WhatsApp 或邮件直接联系。",
+  "en": "We store submitted enquiries in Supabase (Ireland) to reply and follow up. Keep your reference number. If you prefer, contact us directly by WhatsApp or email."
  },
  "footer.tag": {
   "zh": "马拉维 · 种植 · 农机租赁 · 农产品贸易",
