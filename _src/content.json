@@ -1006,13 +1006,13 @@
   "note": "textarea placeholder"
  },
  "form.submit": {
-  "zh": "打开邮件应用",
-  "en": "Open email app",
+  "zh": "提交询盘",
+  "en": "Send enquiry",
   "note": "button"
  },
  "form.note": {
-  "zh": "请在邮件应用中确认发送，或复制询盘后自行发邮件。网页不会自动发送或保存询盘。",
-  "en": "Send the draft in your email app or copy it to your own email. This page does not send or save your enquiry."
+  "zh": "我们使用位于爱尔兰的 Supabase 保存您提交的询盘，用于回复和跟进。请保留询盘编号。您也可通过 WhatsApp 或邮件直接联系。",
+  "en": "We store submitted enquiries in Supabase (Ireland) to reply and follow up. Keep your reference number. If you prefer, contact us directly by WhatsApp or email."
  },
  "footer.tag": {
   "zh": "马拉维 · 种植 · 农机租赁 · 农产品贸易",
@@ -2161,5 +2161,41 @@
  "guide.sesame": {
   "en": "Specify food use or oil extraction, the colour and purity you need, and any limits on moisture or foreign matter. For crushing, include your target oil content and test method.",
   "zh": "请注明食用或榨油用途、颜色、纯度、水分和杂质上限。用于榨油时，请提供目标含油率与检测方法。"
+ },
+ "form.emailApp": {
+  "en": "Open email app",
+  "zh": "打开邮件应用"
+ },
+ "form.again": {
+  "en": "New enquiry",
+  "zh": "新询盘"
+ },
+ "form.done": {
+  "en": "Enquiry received",
+  "zh": "询盘已收到"
+ },
+ "form.reference": {
+  "en": "Your reference",
+  "zh": "您的询盘编号"
+ },
+ "form.saveRef": {
+  "en": "Keep this number for follow-up. Our team will use the contact details you provided.",
+  "zh": "请保留此编号以便查询。我们会通过您提供的联系方式跟进。"
+ },
+ "mail.sending": {
+  "en": "Sending…",
+  "zh": "正在提交…"
+ },
+ "mail.retry": {
+  "en": "We could not confirm receipt. Your details are still here. Retry or contact us by WhatsApp or email.",
+  "zh": "暂时无法确认是否收到，已保留您填写的内容。请重试，或通过 WhatsApp 或邮件联系。"
+ },
+ "mail.slow": {
+  "en": "Too many requests. Please wait ten minutes or contact us by WhatsApp or email.",
+  "zh": "请求过于频繁，请稍等十分钟，或使用 WhatsApp 或邮件联系。"
+ },
+ "mail.review": {
+  "en": "Please check your entries, including contact details and dates, or use WhatsApp or email.",
+  "zh": "请检查联系方式、日期等填写内容，或通过 WhatsApp 或邮件联系。"
  }
 }

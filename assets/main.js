@@ -168,7 +168,7 @@
     });
   }
 
-  // Keep the draft in this page only. No contact data in links to the site or analytics.
+  // Online submissions use the website-only Supabase function. Drafts stay in the browser.
   var form = document.getElementById('quoteForm');
   if (!form) return;
   var fields = form.elements;
@@ -178,6 +178,24 @@
   var box = document.getElementById('draftBox');
   var copy = document.getElementById('copyEnquiry');
   var L = I18N.mail;
+  var receipt = document.getElementById('receipt');
+  var submitButton = form.querySelector('button[type="submit"]');
+  var submitLabel = submitButton.textContent;
+  var sending = false;
+  var lastAttempt = null;
+  var endpoint = 'https://yibtunwkafcboeyonkdf.supabase.co/functions/v1/enquiry';
+
+  function newEnquiry() {
+    receipt.hidden = true;
+    form.hidden = false;
+    lastAttempt = null;
+    updateFields();
+    form.focus({preventScroll: true});
+  }
+  document.getElementById('newEnquiry').addEventListener('click', function () {
+    newEnquiry();
+    form.scrollIntoView({block: 'start'});
+  });
 
   function resetDraft() {
     status.textContent = '';
@@ -204,6 +222,8 @@
   product.addEventListener('change', updateFields);
   document.querySelectorAll('a[data-product]').forEach(function (link) {
     link.addEventListener('click', function () {
+      if (sending) return;
+      if (form.hidden) newEnquiry();
       product.value = link.dataset.product;
       if (link.dataset.item) {
         fields.namedItem(product.value === 'hire' ? 'machine' : 'crop').value = link.dataset.item;
@@ -251,7 +271,7 @@
       .filter(Boolean).join(' - ');
     var lines = [];
     form.querySelectorAll('input, select, textarea[name]').forEach(function (input) {
-      if (input.disabled || !input.value.trim()) return;
+      if (input.name === 'website' || input.disabled || !input.value.trim()) return;
       var label = input.labels[0].textContent.replace(/\s*\*$/, '');
       lines.push(label + (lang === 'zh' ? '：' : lang === 'fr' ? ' : ' : ': ') + value(input));
     });
@@ -264,8 +284,62 @@
     status.textContent = message + ' ' + recipient;
     status.scrollIntoView({block: 'nearest'});
   }
-  form.addEventListener('submit', function (event) {
+  function setSending(active) {
+    sending = active;
+    submitButton.textContent = active ? L.sending : submitLabel;
+    form.setAttribute('aria-busy', String(active));
+    form.querySelectorAll('input,select,textarea,button').forEach(function (control) {
+      control.disabled = active || !!control.closest('[data-for][hidden]');
+    });
+  }
+
+  form.addEventListener('submit', async function (event) {
     event.preventDefault();
+    if (sending || !validate()) return;
+    resetDraft();
+    var data = Object.fromEntries(new FormData(form));
+    data.lang = lang;
+    data.page = location.pathname.replace(/index\.html$/, '');
+    if (document.querySelector('.notfound')) data.page = '/404.html';
+    var fingerprint = JSON.stringify(data);
+    var timer;
+    try {
+      // Reuse the request ID after an ambiguous network failure.
+      if (!lastAttempt || lastAttempt.body !== fingerprint) {
+        lastAttempt = {body: fingerprint, id: crypto.randomUUID()};
+      }
+      data.id = lastAttempt.id;
+      var controller = new AbortController();
+      timer = setTimeout(function () { controller.abort(); }, 18000);
+      setSending(true);
+      var response = await fetch(endpoint, {
+        method: 'POST', headers: {'Content-Type':'application/json'},
+        credentials: 'omit', referrerPolicy: 'no-referrer', signal: controller.signal,
+        body: JSON.stringify(data)
+      });
+      if (!response.ok) {
+        status.textContent = response.status === 429 ? L.slow : response.status === 400 ? L.review : L.retry;
+        return;
+      }
+      var result = await response.json();
+      if (!/^SAL-[0-9A-F]{12}$/.test(result.reference)) throw new Error();
+      document.getElementById('receiptNumber').textContent = result.reference;
+      form.reset();
+      lastAttempt = null;
+      form.hidden = true;
+      receipt.hidden = false;
+      receipt.focus({preventScroll: true});
+      receipt.scrollIntoView({block: 'center'});
+    } catch (e) {
+      status.textContent = L.retry;
+    } finally {
+      clearTimeout(timer);
+      setSending(false);
+      if (status.textContent) status.scrollIntoView({block: 'center'});
+    }
+  });
+
+  document.getElementById('openEmail').addEventListener('click', function () {
     if (!validate()) return;
     var url = prepare();
     if (url.length > 1900) {
