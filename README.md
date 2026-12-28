@@ -71,3 +71,10 @@ gh pr create
 - GitHub Pages 发布只更新网站，SQL 和 Edge Function 独立部署。函数的 `verify_jwt` 为 false，仅允许访客提交，不提供读取接口。需要在 Supabase 设置独立的随机 `RATE_SALT`。禁止将服务端密钥放入前端、日志、构建文件或仓库。
 - 若更改产品或机型代号，请同步检查 Edge Function 映射。若更改官网域名、路径或后台，请同步调整函数来源、路径校验、网站隐私说明与前端提交地址。WhatsApp 使用 `https://wa.me/265999947228`，不拼接客户姓名、联系方式或询盘正文。
 - 新询盘状态为 `new`，检查 `public.enquiries` 表并更新 `status`、`staff_notes`、`assigned_to`。禁止向公众开放此表的读取、写入或导出权限。
+
+### 新询盘通知
+
+- 独立部署 `_src/inbox/notify.ts` 为 `notify-enquiry`。关闭平台 JWT 校验，函数只接受持有私有调度密钥的 POST。为此项目单独生成高强度随机值（至少 40 个字符），在 Edge Secrets 中命名为 `SAL_NOTIFY_KEY`，在数据库 Vault 中命名为 `sal_notify_key`。核对目标项目和后台链接，运行一次 `_src/inbox/002_notifications.sql`。勿把该值写入迁移文件。
+- 数据库为每条新增询盘创建两条独立的通知记录。Cron 每分钟检查到期任务，有任务才调用函数。缺少配置的渠道每五分钟复查。启用后会处理仍在等待的记录，已关闭、成交或标为垃圾的询盘会跳过。实际接收情况需另行验证。
+- 阿里邮箱使用 `SAL_SMTP_PASSWORD`（指定收件邮箱的 SMTP 授权码）。Meta 使用 `SAL_WA_TOKEN`、`SAL_WA_PHONE_ID`（发送方号码 ID）、`SAL_WA_TEMPLATE` 和 `SAL_WA_LANGUAGE`。模板正文只有一个位置变量，内容为询盘编号。所有凭据均在 Edge Secrets 中设置。
+- 在 Table Editor 查看 `enquiry_notifications`。临时故障最多尝试五次。结果不明时先检查供应商记录，以免重复发送。使用 Node 22.13+ 执行 `node --test _src/inbox/notify.test.mjs` 测试模拟服务。
