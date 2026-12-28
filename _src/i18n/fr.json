@@ -494,5 +494,14 @@
  "guide.origin": "Malawi",
  "guide.groundnut": "Précisez la variété éventuelle, le calibre ou le nombre de grains et les seuils d’humidité, de grains endommagés et d’aflatoxines. Indiquez le marché de destination et la méthode d’analyse requise.",
  "guide.pigeonpea": "Précisez si les grains seront transformés ou vendus entiers. Indiquez la couleur, le calibre, le taux maximal d’humidité et les tolérances pour les brisures et les impuretés.",
- "guide.sesame": "Précisez l’usage alimentaire ou l’extraction d’huile, la couleur, la pureté et les seuils d’humidité et d’impuretés. Pour la trituration, indiquez la teneur en huile souhaitée et la méthode d’analyse."
+ "guide.sesame": "Précisez l’usage alimentaire ou l’extraction d’huile, la couleur, la pureté et les seuils d’humidité et d’impuretés. Pour la trituration, indiquez la teneur en huile souhaitée et la méthode d’analyse.",
+ "form.emailApp": "Ouvrir la messagerie",
+ "form.again": "Nouvelle demande",
+ "form.done": "Demande reçue",
+ "form.reference": "Votre référence",
+ "form.saveRef": "Conservez ce numéro pour le suivi. Notre équipe vous contactera aux coordonnées indiquées.",
+ "mail.sending": "Envoi en cours…",
+ "mail.retry": "Réception non confirmée. Vos informations sont toujours affichées. Réessayez ou contactez-nous par WhatsApp ou e-mail.",
+ "mail.slow": "Trop de demandes. Patientez dix minutes ou contactez-nous par WhatsApp ou e-mail.",
+ "mail.review": "Vérifiez les coordonnées, les dates et les autres champs ou utilisez WhatsApp ou l’e-mail."
 }

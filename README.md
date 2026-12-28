@@ -61,6 +61,13 @@ gh pr create
 ## 产品采购指南、询盘与目录
 
 - 四语采购指南使用 `_src/pages/product.html`，页面清单由 `_src/build.py` 的 `GUIDES` 提供。产品名称、采购建议、收获期、供应期共用已有的文案和农时数据。
-- `_src/partials/contact.html` 和 `assets/main.js` 在访客浏览器中整理询盘。邮箱和电话至少填写一项。客户自行发送邮件，或复制草稿后发送。网站不存储客户数据，复制或打开邮件应用不能作为成功收件统计。
+- `_src/partials/contact.html` 和 `assets/main.js` 在访客浏览器中整理询盘。邮箱和电话至少填写一项。客户点击提交后，只有收件数据库确认写入并返回 SAL 编号，页面才显示成功。网络故障可重试，或者通过邮件、复制草稿或 WhatsApp 联系。后面三种方式不会自动进入数据库。
 - 发布前请同步检查英文目录 `assets/Sycamore-Catalogue.pdf`，目录为静态文件。首页使用 `*-card.webp` 缩略图和 `hero-pivot-wheat-mobile.webp`，图库继续使用原图。
 - 检查四语下的产品、设备预选及切换后草稿内容，核对目录下载、语言提示、导航、移动设备上表单的必填提示。样式与脚本 URL 按内容自动更新版本。
+
+## 网站独立询盘后台
+
+- 新项目中运行一次 `_src/inbox/001_enquiries.sql`，然后部署 `_src/inbox/index.ts` 作为公开的 `enquiry` Edge Function。网页访客无需账号，函数使用官网来源白名单、字段校验、限流和请求编号去重。数据库禁止匿名和普通用户直接访问。只有项目工作人员通过 Supabase Table Editor 登录后可管理记录。
+- GitHub Pages 发布只更新网站，SQL 和 Edge Function 独立部署。函数的 `verify_jwt` 为 false，仅允许访客提交，不提供读取接口。需要在 Supabase 设置独立的随机 `RATE_SALT`。禁止将服务端密钥放入前端、日志、构建文件或仓库。
+- 若更改产品或机型代号，请同步检查 Edge Function 映射。若更改官网域名、路径或后台，请同步调整函数来源、路径校验、网站隐私说明与前端提交地址。WhatsApp 使用 `https://wa.me/265999947228`，不拼接客户姓名、联系方式或询盘正文。
+- 新询盘状态为 `new`，检查 `public.enquiries` 表并更新 `status`、`staff_notes`、`assigned_to`。禁止向公众开放此表的读取、写入或导出权限。

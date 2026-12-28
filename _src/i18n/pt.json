@@ -494,5 +494,14 @@
  "guide.origin": "Malawi",
  "guide.groundnut": "Indique a variedade, o calibre ou a contagem de grãos e os limites de humidade, grãos danificados e aflatoxinas. Especifique o mercado de destino e o método de análise exigido.",
  "guide.pigeonpea": "Indique se o feijão se destina à transformação ou à venda em grão. Especifique a cor, o calibre, a humidade máxima e as tolerâncias para grãos partidos e impurezas.",
- "guide.sesame": "Indique se pretende uso alimentar ou extracção de óleo, a cor, a pureza e os limites de humidade e impurezas. Para extracção, especifique o teor de óleo pretendido e o método de análise."
+ "guide.sesame": "Indique se pretende uso alimentar ou extracção de óleo, a cor, a pureza e os limites de humidade e impurezas. Para extracção, especifique o teor de óleo pretendido e o método de análise.",
+ "form.emailApp": "Abrir aplicação de email",
+ "form.again": "Novo pedido",
+ "form.done": "Pedido recebido",
+ "form.reference": "A sua referência",
+ "form.saveRef": "Guarde este número para acompanhamento. A nossa equipa irá utilizar os contactos que forneceu.",
+ "mail.sending": "A enviar…",
+ "mail.retry": "Não foi possível confirmar a recepção. Os dados continuam no formulário. Tente novamente ou contacte-nos por WhatsApp ou email.",
+ "mail.slow": "Demasiados pedidos. Aguarde dez minutos ou contacte-nos por WhatsApp ou email.",
+ "mail.review": "Verifique os contactos, as datas e os outros campos ou utilize WhatsApp ou email."
 }
